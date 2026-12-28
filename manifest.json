@@ -1,0 +1,15 @@
+{
+  "name": "ExamSet Pro",
+  "short_name": "ExamSet Pro",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "file_000000000e5c9212b12e0772162c3523.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
