@@ -118,7 +118,11 @@
           <select id="login-exam"></select>
         </div>
         <button class="btn btn-pri" style="width:100%;" type="submit">Login & Home खोलें</button>
-      </form>
+      </form><div id="join-box" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+  <button class="btn btn-sec" type="button" onclick="openGoogleForm()">Google Form से रजिस्टर करें</button>
+  <span class="note" id="join-hint">जुड़ने वालों की गिनती Google Sheet में दिखेगी।</span>
+</div>
+
       <div class="note">ब्राउज़र में Add to Home screen से ऐप की तरह इस्तेमाल करें।</div>
     </section>
   </main>
@@ -179,6 +183,18 @@
 
   <script>
     const SHARE_URL = "https://examset528.github.io/examset-pro/";
+    const JOIN_FORM_URL = "https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform";
+
+function openGoogleForm() {
+  const hint = document.getElementById("join-hint");
+  if (!JOIN_FORM_URL || JOIN_FORM_URL.includes("YOUR_FORM_ID")) {
+    if (hint) hint.textContent = "पहले JOIN_FORM_URL में अपना असली Google Form लिंक डालें।";
+    else alert("पहले JOIN_FORM_URL में अपना असली Google Form लिंक डालें।");
+    return;
+  }
+  window.open(JOIN_FORM_URL, "_blank", "noopener,noreferrer");
+}
+
     const QUESTIONS_PER_EXAM = 200;
     const MARK_CORRECT = 1;
     const USER_KEY = "examset_pro_user_v2";
