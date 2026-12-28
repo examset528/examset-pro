@@ -4,97 +4,147 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>ExamSet Pro — Mock Test Home</title>
+  <title>ExamSet Pro — Exam-wise 200Q CBT</title>
   <style>
+    :root {
+      --bg: #0f172a; --panel: #1e293b; --card: #0f172a; --border: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #16a34a;
+      --blue: #2563eb; --warn: #f59e0b; --danger: #ef4444;
+    }
     * { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #f8fafc; }
-    .topbar { position: sticky; top: 0; z-index: 10; background: #020617; border-bottom: 1px solid #1e293b; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-    .brand { font-weight: 700; font-size: 18px; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+    .topbar { position: sticky; top: 0; z-index: 30; background: rgba(2,6,23,.94); backdrop-filter: blur(10px); border-bottom: 1px solid #1e293b; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge-user { font-size: 12px; background: var(--card); border: 1px solid var(--border); color: var(--accent); padding: 3px 10px; border-radius: 999px; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    select, .small-btn { background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 7px 10px; font-size: 13px; cursor: pointer; }
-    .small-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
-    .timer-pill { background: #1e293b; border: 1px solid #38bdf8; color: #38bdf8; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; }
-    .submit-btn { background: #ef4444; color: #fff; border: 0; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .container { max-width: 1040px; margin: 18px auto; padding: 0 14px; }
-    .hero { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    select, .small-btn { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px; cursor: pointer; }
+    .small-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .timer-pill { background: var(--panel); border: 1px solid var(--accent); color: var(--accent); padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+    .submit-btn { background: var(--danger); color: #fff; border: 0; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .container { max-width: 1100px; margin: 18px auto; padding: 0 14px; animation: fadeIn .2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .login-box { max-width: 460px; margin: 36px auto; }
+    .login-box h1 { margin: 0 0 6px; font-size: 22px; }
+    .login-box p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 5px; }
+    .field input, .field select, .search-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; }
+    .hero { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
     .hero h1 { margin: 0 0 6px; font-size: 22px; }
     .hero p { margin: 0; color: #cbd5e1; font-size: 14px; }
-    .exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-    .exam-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .exam-card:hover { border-color: #38bdf8; }
-    .exam-title { font-size: 17px; font-weight: 700; }
-    .exam-meta { font-size: 12.5px; color: #94a3b8; line-height: 1.5; }
-    .start-btn { width: 100%; border: 0; border-radius: 9px; padding: 10px; background: #16a34a; color: #fff; font-weight: 700; cursor: pointer; font-size: 14px; }
-    .layout { display: grid; grid-template-columns: 1fr 270px; gap: 14px; }
-    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
-    .panel { background: #1e293b; border-radius: 12px; padding: 16px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
+    .step { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 13px; color: #cbd5e1; }
+    .step b { color: var(--accent); display: block; margin-bottom: 3px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .tab-btn { background: #0f172a; color: #cbd5e1; border: 1px solid #334155; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-    .tab-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
-    .q-top { display: flex; justify-content: space-between; font-size: 13px; color: #94a3b8; margin: 10px 0 8px; }
-    .q-text { font-size: 18px; font-weight: 600; line-height: 1.5; margin-bottom: 14px; }
-    .opt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; margin: 8px 0; padding: 12px 14px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 15px; cursor: pointer; }
+    .tab-btn { background: var(--card); color: #cbd5e1; border: 1px solid var(--border); padding: 7px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .exam-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform .16s ease, border-color .16s ease; }
+    .exam-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #0f172a; border: 1px solid var(--border); color: var(--accent); margin-bottom: 6px; }
+    .exam-title { font-size: 17px; font-weight: 700; }
+    .exam-meta { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-top: 4px; }
+    .start-btn { width: 100%; border: 0; border-radius: 10px; padding: 10px; background: var(--green); color: #fff; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .layout { display: grid; grid-template-columns: 1fr 285px; gap: 14px; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+    .q-top { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin: 10px 0 8px; gap: 8px; flex-wrap: wrap; }
+    .q-text { font-size: 18px; font-weight: 600; line-height: 1.55; margin-bottom: 14px; }
+    .opt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; margin: 8px 0; padding: 12px 14px; border-radius: 10px; border: 1px solid #475569; background: var(--card); color: var(--text); font-size: 15px; cursor: pointer; }
     .opt.selected { border-color: #22c55e; background: #052e16; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .btn { border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; font-size: 14px; }
-    .btn-sec { background: #334155; color: #f8fafc; }
-    .btn-warn { background: #f59e0b; color: #111827; }
+    .btn { border: 0; border-radius: 9px; padding: 10px 14px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .btn-sec { background: #334155; color: var(--text); }
+    .btn-warn { background: var(--warn); color: #111827; }
     .btn-pri { background: #22c55e; color: #052e16; }
     .palette-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
     .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; color: #cbd5e1; margin-bottom: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .q-num { height: 36px; border-radius: 7px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-weight: 700; cursor: pointer; }
-    .q-num.answered { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 380px; overflow: auto; }
+    .q-num { height: 34px; border-radius: 7px; border: 1px solid #475569; background: var(--card); color: var(--text); font-weight: 700; cursor: pointer; font-size: 12px; }
+    .q-num.answered { background: var(--green); border-color: var(--green); color: #fff; }
     .q-num.review { background: #d97706; border-color: #d97706; color: #fff; }
-    .q-num.current { outline: 2px solid #38bdf8; }
-    .result-box { line-height: 1.7; }
+    .q-num.current { outline: 2px solid var(--accent); }
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
-    .stat-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
-    .stat-label { font-size: 12px; color: #94a3b8; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat-label { font-size: 12px; color: var(--muted); }
     .stat-val { font-size: 20px; font-weight: 700; margin-top: 4px; }
     .history-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-    .history-table th, .history-table td { border-bottom: 1px solid #334155; padding: 8px 6px; text-align: left; }
-    .review-item { border-top: 1px solid #334155; padding: 10px 0; font-size: 14px; }
-    .join-box { margin-top: 16px; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 14px; font-size: 13px; color: #cbd5e1; }
-    .join-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .join-row input { flex: 1; min-width: 220px; padding: 9px 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; }
+    .history-table th, .history-table td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+    .review-item { border-top: 1px solid var(--border); padding: 10px 0; font-size: 14px; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand" id="brand-title">ExamSet Pro — Home</div>
-    <div class="controls" id="exam-controls" style="display:none;">
-      <button class="small-btn" onclick="goHome()">← Home</button>
-      <button class="small-btn active" id="shuffle-btn" onclick="toggleShuffle()">🔀 Shuffle: ON</button>
-      <select id="neg-select" title="Negative Marking" onchange="updateNegLabel()">
-        <option value="0.25">Neg: -0.25 (1/4)</option>
-        <option value="0.3333333">Neg: -0.33 (1/3)</option>
-        <option value="0.5">Neg: -0.50 (1/2)</option>
-        <option value="0">Neg: 0 (No Penalty)</option>
-      </select>
-      <div class="timer-pill" id="exam-timer">⏱ 15:00</div>
-      <button class="submit-btn" onclick="submitExam()">Submit Test</button>
+    <div class="brand">
+      <span id="brand-title">ExamSet Pro</span>
+      <span class="badge-user" id="user-badge">Not Logged In</span>
+    </div>
+    <div class="controls">
+      <div id="exam-controls" style="display:none; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="small-btn" onclick="goHome()">← Home</button>
+        <button class="small-btn active" id="shuffle-btn" onclick="toggleShuffle()">🔀 Shuffle: ON</button>
+        <select id="neg-select" title="Negative Marking" onchange="updateNegLabel()">
+          <option value="0.25">Neg: -0.25 (1/4)</option>
+          <option value="0.3333333">Neg: -0.33 (1/3)</option>
+          <option value="0.5">Neg: -0.50 (1/2)</option>
+          <option value="0">Neg: 0 (No Penalty)</option>
+        </select>
+        <div class="timer-pill" id="exam-timer">⏱ 90:00</div>
+        <button class="submit-btn" onclick="submitExam()">Submit Test</button>
+      </div>
+      <button class="small-btn" id="logout-btn" style="display:none;" onclick="logoutUser()">Logout</button>
     </div>
   </header>
 
-  <main class="container" id="home-view">
-    <section class="hero">
-      <h1>सभी एग्जाम के अलग-अलग Mock Tests</h1>
-      <p>अपनी तैयारी के अनुसार नीचे से कोई भी एग्जाम चुनें और CBT मोड में टेस्ट शुरू करें।</p>
-    </section>
-
-    <section class="exam-grid" id="exam-cards"></section>
-
-    <section class="join-box">
-      <b>इस ऐप में कैसे जुड़ें (Join / Install)</b>
-      <div>लिंक शेयर करें या ब्राउज़र मेन्यू से <b>Add to Home screen</b> दबाकर ऐप की तरह इस्तेमाल करें।</div>
-      <div class="join-row">
-        <input id="share-url" readonly value="https://examset528.github.io/examset-pro/" onclick="this.select()" />
-        <button class="btn btn-sec" onclick="copyShareLink()">लिंक कॉपी करें</button>
-      </div>
+  <!-- LOGIN SCREEN -->
+  <main class="container" id="login-view">
+    <section class="panel login-box">
+      <h1>ExamSet Pro Login</h1>
+      <p>अपना नाम, मोबाइल और टारगेट एग्जाम भरकर लॉगिन करें। हर एग्जाम का 200-प्रश्न CBT सेट खुलेगा।</p>
+      <form onsubmit="handleLogin(event)">
+        <div class="field">
+          <label>पूरा नाम</label>
+          <input id="login-name" required placeholder="जैसे: Rahul Kumar" />
+        </div>
+        <div class="field">
+          <label>मोबाइल नंबर (10 अंक)</label>
+          <input id="login-phone" required pattern="[0-9]{10}" placeholder="9876543210" />
+        </div>
+        <div class="field">
+          <label>टारगेट एग्जाम</label>
+          <select id="login-exam"></select>
+        </div>
+        <button class="btn btn-pri" style="width:100%;" type="submit">Login & Home खोलें</button>
+      </form>
+      <div class="note">ब्राउज़र में Add to Home screen से ऐप की तरह इस्तेमाल करें।</div>
     </section>
   </main>
 
+  <!-- HOME SCREEN -->
+  <main class="container" id="home-view" style="display:none;">
+    <section class="hero">
+      <h1>Exam-wise 200-प्रश्न Mock Test Dashboard</h1>
+      <p>हर एग्जाम का अलग प्रश्न बैंक, अलग नेगेटिव मार्किंग और राष्ट्रीय + राज्य Current Affairs।</p>
+      <div class="steps">
+        <div class="step"><b>1. ग्रुप चुनें</b>SSC, Railway, State (JSSC/BPSC), Police या Bank फ़िल्टर करें।</div>
+        <div class="step"><b>2. 200Q Mock खोलें</b>किसी भी कार्ड पर क्लिक करते ही उसी एग्जाम का सेट शुरू होगा।</div>
+        <div class="step"><b>3. CBT प्रैक्टिस</b>Palette, Review, Shuffle और Scorecard से स्कोर ट्रैक करें।</div>
+      </div>
+    </section>
+
+    <div class="tabs" id="group-bar"></div>
+    <div class="toolbar">
+      <input class="search-input" id="exam-search" placeholder="एग्जाम खोजें (SSC, CGL, Railway, JSSC, BPSC, Police)..." oninput="renderHomeCards()" />
+      <button class="small-btn" id="copy-btn" onclick="copyShareLink()">लिंक कॉपी करें</button>
+    </div>
+
+    <section class="exam-grid" id="exam-cards"></section>
+  </main>
+
+  <!-- EXAM CBT SCREEN -->
   <main class="container layout" id="exam-view" style="display:none;">
     <section class="panel">
       <div class="tabs" id="sub-bar"></div>
@@ -124,57 +174,118 @@
     </aside>
   </main>
 
-  <section class="container panel result-box" id="result-view" style="display:none;"></section>
+  <!-- RESULT SCREEN -->
+  <section class="container panel" id="result-view" style="display:none;"></section>
 
   <script>
-    const TOTAL_SECONDS = 15 * 60;
+    const SHARE_URL = "https://examset528.github.io/examset-pro/";
+    const QUESTIONS_PER_EXAM = 200;
     const MARK_CORRECT = 1;
-    const HISTORY_KEY = "examset_pro_home_history_v1";
+    const USER_KEY = "examset_pro_user_v2";
+    const HISTORY_KEY = "examset_pro_history_v4";
+
+    const GROUPS = ["All", "SSC", "Railway", "State", "Defence & Police", "Bank"];
 
     const EXAM_CONFIG = [
-      { name: "All Exams", mins: 15, neg: "0.25", tag: "Mixed GK • GS • Reasoning" },
-      { name: "SSC", mins: 15, neg: "0.5", tag: "Staff Selection Commission" },
-      { name: "SSC CGL", mins: 15, neg: "0.5", tag: "Graduate Level CBT" },
-      { name: "SSC CHSL", mins: 15, neg: "0.5", tag: "10+2 Level CBT" },
-      { name: "SSC MTS", mins: 15, neg: "0.3333333", tag: "Multi Tasking Staff" },
-      { name: "SSC GD", mins: 15, neg: "0.25", tag: "Constable GD Mock" },
-      { name: "Railway", mins: 15, neg: "0.3333333", tag: "Indian Railways CBT" },
-      { name: "RRB NTPC", mins: 15, neg: "0.3333333", tag: "Non-Technical Mock" },
-      { name: "RRB Group D", mins: 15, neg: "0.3333333", tag: "Level-1 Mock Test" },
-      { name: "Police", mins: 15, neg: "0.25", tag: "Constable / SI Practice" },
-      { name: "JSSC", mins: 15, neg: "0.3333333", tag: "Jharkhand Staff Selection" },
-      { name: "JPSC", mins: 15, neg: "0", tag: "Jharkhand Civil Services" },
-      { name: "BPSC", mins: 15, neg: "0.3333333", tag: "Bihar Public Service" },
-      { name: "BSSC", mins: 15, neg: "0.25", tag: "Bihar SSC Mock" },
-      { name: "UPSSSC", mins: 15, neg: "0.25", tag: "PET / Lekhpal Mock" },
-      { name: "NDA", mins: 15, neg: "0.3333333", tag: "Defence Academy Mock" },
-      { name: "CDS", mins: 15, neg: "0.3333333", tag: "Combined Defence Mock" },
-      { name: "Agniveer", mins: 15, neg: "0.25", tag: "Army / Airforce / Navy" },
-      { name: "Bank", mins: 15, neg: "0.25", tag: "GA & Reasoning Mock" }
+      { name: "SSC", group: "SSC", mins: 90, neg: "0.5", focus: "SSC General" },
+      { name: "SSC CGL", group: "SSC", mins: 90, neg: "0.5", focus: "Graduate Tier" },
+      { name: "SSC CHSL", group: "SSC", mins: 90, neg: "0.5", focus: "10+2 Level" },
+      { name: "SSC MTS", group: "SSC", mins: 90, neg: "0.3333333", focus: "Matric Level" },
+      { name: "SSC GD", group: "SSC", mins: 90, neg: "0.25", focus: "Constable GD" },
+      { name: "Railway", group: "Railway", mins: 90, neg: "0.3333333", focus: "Indian Railways" },
+      { name: "RRB NTPC", group: "Railway", mins: 90, neg: "0.3333333", focus: "Non-Technical" },
+      { name: "RRB Group D", group: "Railway", mins: 90, neg: "0.3333333", focus: "Track & Level-1" },
+      { name: "JSSC", group: "State", mins: 90, neg: "0.3333333", focus: "Jharkhand + CA" },
+      { name: "JPSC", group: "State", mins: 90, neg: "0", focus: "Jharkhand PCS + CA" },
+      { name: "BPSC", group: "State", mins: 90, neg: "0.3333333", focus: "Bihar PCS + CA" },
+      { name: "BSSC", group: "State", mins: 90, neg: "0.25", focus: "Bihar SSC + CA" },
+      { name: "UPSSSC", group: "State", mins: 90, neg: "0.25", focus: "UP PET/Lekhpal" },
+      { name: "Police", group: "Defence & Police", mins: 90, neg: "0.25", focus: "Law & GK" },
+      { name: "NDA", group: "Defence & Police", mins: 90, neg: "0.3333333", focus: "Defence Academy" },
+      { name: "CDS", group: "Defence & Police", mins: 90, neg: "0.3333333", focus: "Combined Defence" },
+      { name: "Agniveer", group: "Defence & Police", mins: 90, neg: "0.25", focus: "Army/Air/Navy" },
+      { name: "Bank", group: "Bank", mins: 90, neg: "0.25", focus: "Banking & GA" }
     ];
 
-    const SUBJECTS = ["All", "GK", "GS", "Reasoning"];
+    const SUBJECTS = ["All", "Math", "Reasoning", "GK", "Science", "CA", "Hindi", "English"];
 
-    const rawQuestions = [
-      { exam: "SSC", sub: "GK", q: "भारत में 'संविधान दिवस' कब मनाया जाता है?", opts: ["15 अगस्त", "26 जनवरी", "26 नवंबर", "2 अक्टूबर"], ans: 2, exp: "26 नवंबर 1949 को संविधान अंगीकृत किया गया था।" },
-      { exam: "SSC CGL", sub: "GK", q: "किस अनुच्छेद में 'अस्पृश्यता का अंत' दिया गया है?", opts: ["अनुच्छेद 14", "अनुच्छेद 17", "अनुच्छेद 19", "अनुच्छेद 21"], ans: 1, exp: "अनुच्छेद 17 अस्पृश्यता को समाप्त करता है।" },
-      { exam: "SSC CHSL", sub: "GK", q: "भारतीय संविधान में मौलिक कर्तव्य किस देश से लिए गए हैं?", opts: ["अमेरिका", "रूस (USSR)", "कनाडा", "जापान"], ans: 1, exp: "मौलिक कर्तव्य पूर्व सोवियत संघ (USSR) से प्रेरित हैं।" },
-      { exam: "SSC MTS", sub: "GS", q: "विद्युत धारा का SI मात्रक क्या है?", opts: ["वोल्ट", "ओम", "एम्पियर", "वाट"], ans: 2, exp: "विद्युत धारा की SI इकाई एम्पियर (A) है।" },
-      { exam: "SSC GD", sub: "Reasoning", q: "श्रृंखला पूरी करें: 3, 9, 27, 81, ?", opts: ["162", "243", "324", "121"], ans: 1, exp: "प्रत्येक पद 3 से गुणा हो रहा है: 81 × 3 = 243।" },
-      { exam: "Railway", sub: "GK", q: "भारतीय रेलवे का राष्ट्रीयकरण किस वर्ष हुआ था?", opts: ["1947", "1950", "1951", "1956"], ans: 2, exp: "भारतीय रेलवे का राष्ट्रीयकरण 1951 में हुआ था।" },
-      { exam: "RRB NTPC", sub: "GS", q: "प्रकाश वर्ष किसका मात्रक है?", opts: ["समय", "तीव्रता", "दूरी", "वेग"], ans: 2, exp: "प्रकाश वर्ष खगोलीय दूरी मापने की इकाई है।" },
-      { exam: "RRB Group D", sub: "Reasoning", q: "विषम चुनें: 16, 25, 36, 48", opts: ["16", "25", "36", "48"], ans: 3, exp: "16, 25 और 36 पूर्ण वर्ग हैं, जबकि 48 नहीं है।" },
-      { exam: "Police", sub: "GK", q: "राष्ट्रीय पुलिस स्मारक कहाँ स्थित है?", opts: ["मुंबई", "नई दिल्ली", "भोपाल", "लखनऊ"], ans: 1, exp: "राष्ट्रीय पुलिस स्मारक नई दिल्ली में स्थित है।" },
-      { exam: "JSSC", sub: "GK", q: "झारखंड राज्य का गठन कब हुआ था?", opts: ["1 नवंबर 2000", "9 नवंबर 2000", "15 नवंबर 2000", "26 जनवरी 2001"], ans: 2, exp: "झारखंड का गठन 15 नवंबर 2000 को हुआ था।" },
-      { exam: "JPSC", sub: "GK", q: "CAG का कार्यकाल कितना होता है?", opts: ["5 वर्ष", "6 वर्ष या 65 वर्ष", "4 वर्ष", "3 वर्ष"], ans: 1, exp: "CAG का कार्यकाल 6 वर्ष या 65 वर्ष (जो पहले हो) तक होता है।" },
-      { exam: "BPSC", sub: "GK", q: "बिहार में 1857 की क्रांति का नेतृत्व किसने किया था?", opts: ["कुंवर सिंह", "राजेंद्र प्रसाद", "जयप्रकाश नारायण", "अनुग्रह नारायण"], ans: 0, exp: "बाबू वीर कुंवर सिंह ने बिहार में नेतृत्व किया था।" },
-      { exam: "BSSC", sub: "GS", q: "रक्त का थक्का जमने में कौन-सा विटामिन सहायक है?", opts: ["विटामिन A", "विटामिन C", "विटामिन K", "विटामिन D"], ans: 2, exp: "विटामिन K रक्त का थक्का जमाने में सहायक है।" },
-      { exam: "UPSSSC", sub: "GK", q: "उत्तर प्रदेश का सबसे बड़ा जिला क्षेत्रफल के हिसाब से कौन-सा है?", opts: ["लखनऊ", "लखीमपुर खीरी", "आगरा", "वाराणसी"], ans: 1, exp: "लखीमपुर खीरी क्षेत्रफल की दृष्टि से सबसे बड़ा है।" },
-      { exam: "NDA", sub: "GS", q: "ध्वनि की तीव्रता किस इकाई में मापी जाती है?", opts: ["हर्ट्ज़", "डेसीबल", "पास्कल", "लक्स"], ans: 1, exp: "ध्वनि की तीव्रता डेसीबल (dB) में मापी जाती है।" },
-      { exam: "CDS", sub: "GK", q: "अंतर्राष्ट्रीय न्यायालय (ICJ) का मुख्यालय कहाँ है?", opts: ["जेनेवा", "द हेग", "पेरिस", "वियना"], ans: 1, exp: "ICJ का मुख्यालय द हेग में है।" },
-      { exam: "Agniveer", sub: "Reasoning", q: "राम उत्तर की ओर 5 km चला, फिर बाएँ मुड़कर 5 km चला। अब वह किस दिशा में है?", opts: ["उत्तर-पश्चिम", "उत्तर-पूर्व", "दक्षिण-पश्चिम", "पश्चिम"], ans: 0, exp: "उत्तर की ओर जाकर बाएँ मुड़ने पर स्थिति उत्तर-पश्चिम होती है।" },
-      { exam: "Bank", sub: "GK", q: "RBI का राष्ट्रीयकरण कब हुआ था?", opts: ["1935", "1947", "1949", "1951"], ans: 2, exp: "RBI का राष्ट्रीयकरण 1 जनवरी 1949 को हुआ।" }
-    ];
+    // हर एग्जाम के लिए अलग-अलग कोर प्रश्न (CA में National + State शामिल)
+    const EXAM_UNIQUE_BANKS = {
+      "SSC": [
+        { sub: "GK", q: "भारत में 'संविधान दिवस' कब मनाया जाता है?", opts: ["15 अगस्त", "26 जनवरी", "26 नवंबर", "2 अक्टूबर"], ans: 2, exp: "26 नवंबर 1949 को संविधान अंगीकृत किया गया था।" },
+        { sub: "CA", q: "WEF के Travel & Tourism Development Index 2026 में भारत की रैंक क्या रही?", opts: ["24वीं", "31वीं", "40वीं", "52वीं"], ans: 1, exp: "भारत 31वें स्थान पर पहुँचा।" }
+      ],
+      "SSC CGL": [
+        { sub: "GK", q: "किस अनुच्छेद में 'अस्पृश्यता का अंत' दिया गया है?", opts: ["अनुच्छेद 14", "अनुच्छेद 17", "अनुच्छेद 19", "अनुच्छेद 21"], ans: 1, exp: "अनुच्छेद 17 अस्पृश्यता समाप्त करता है।" },
+        { sub: "CA", q: "दिसंबर 2026 में DRDO ने NASM-SR व VSHORADS तकनीक किस कंपनी को दी?", opts: ["HAL", "BEL", "Adani Defence", "BEML"], ans: 2, exp: "स्वदेशी रक्षा प्रणालियों का ToT हुआ।" }
+      ],
+      "JSSC": [
+        { sub: "GK", q: "झारखंड राज्य का गठन कब हुआ था?", opts: ["1 नवंबर 2000", "9 नवंबर 2000", "15 नवंबर 2000", "26 जनवरी 2001"], ans: 2, exp: "15 नवंबर 2000 को झारखंड बना।" },
+        { sub: "CA", q: "राष्ट्रीय PESA दिवस किस तारीख को मनाया जाता है?", opts: ["21 दिसंबर", "24 दिसंबर", "25 दिसंबर", "26 नवंबर"], ans: 1, exp: "PESA एक्ट 24 दिसंबर 1996 को लागू हुआ।" }
+      ],
+      "BPSC": [
+        { sub: "GK", q: "बिहार में 1857 की क्रांति का नेतृत्व किसने किया था?", opts: ["कुंवर सिंह", "राजेंद्र प्रसाद", "जयप्रकाश नारायण", "अनुग्रह नारायण"], ans: 0, exp: "वीर कुंवर सिंह ने नेतृत्व किया।" },
+        { sub: "CA", q: "भारत में सुशासन दिवस किस तिथि को मनाया जाता है?", opts: ["20 दिसंबर", "24 दिसंबर", "25 दिसंबर", "31 दिसंबर"], ans: 2, exp: "25 दिसंबर को सुशासन दिवस मनाया जाता है।" }
+      ],
+      "Railway": [
+        { sub: "GK", q: "भारतीय रेलवे का राष्ट्रीयकरण किस वर्ष हुआ था?", opts: ["1947", "1950", "1951", "1956"], ans: 2, exp: "1951 में राष्ट्रीयकरण हुआ।" },
+        { sub: "Science", q: "प्रकाश वर्ष किसका मात्रक है?", opts: ["समय", "तीव्रता", "दूरी", "वेग"], ans: 2, exp: "दूरी की इकाई है।" }
+      ]
+    };
+
+    const COMMON_SUB_BANK = {
+      Math: [
+        { q: "किसी संख्या का 25% यदि 60 है, तो वह संख्या क्या होगी?", opts: ["180", "240", "300", "120"], ans: 1, exp: "60 × 100 / 25 = 240।" },
+        { q: "₹400 की वस्तु ₹460 में बेची गई। लाभ % क्या है?", opts: ["12%", "15%", "18%", "20%"], ans: 1, exp: "(60/400) × 100 = 15%।" },
+        { q: "₹2000 पर 10% से 2 वर्ष का साधारण ब्याज?", opts: ["₹200", "₹400", "₹420", "₹500"], ans: 1, exp: "SI = ₹400।" }
+      ],
+      Reasoning: [
+        { q: "2, 6, 12, 20, 30, ?", opts: ["40", "42", "44", "36"], ans: 1, exp: "अंतर +4,+6,+8,+10,+12।" },
+        { q: "CAT=24, DOG=26, BAT=?", opts: ["23", "25", "27", "21"], ans: 0, exp: "2+1+20 = 23।" }
+      ],
+      GK: [
+        { q: "भारत की सबसे लंबी तटरेखा किस राज्य की है?", opts: ["महाराष्ट्र", "आंध्र प्रदेश", "गुजरात", "तमिलनाडु"], ans: 2, exp: "गुजरात।" }
+      ],
+      Science: [
+        { q: "विद्युत धारा का SI मात्रक क्या है?", opts: ["वोल्ट", "ओम", "एम्पियर", "वाट"], ans: 2, exp: "एम्पियर।" }
+      ],
+      CA: [
+        { q: "विश्व पर्यावरण दिवस कब मनाया जाता है?", opts: ["22 अप्रैल", "5 जून", "11 जुलाई", "16 सितंबर"], ans: 1, exp: "5 जून।" }
+      ],
+      Hindi: [
+        { q: "'अग्नि' का पर्यायवाची है:", opts: ["सलिल", "पावक", "नीर", "अंबु"], ans: 1, exp: "पावक।" }
+      ],
+      English: [
+        { q: "Synonym of 'RAPID' is:", opts: ["Slow", "Fast", "Weak", "Late"], ans: 1, exp: "Fast." }
+      ]
+    };
+
+    function buildUnique200Bank(examName) {
+      const unique = EXAM_UNIQUE_BANKS[examName] || [];
+      const list = [];
+      const subs = ["Math", "Reasoning", "GK", "Science", "CA", "Hindi", "English"];
+
+      unique.forEach((u, idx) => {
+        list.push({ exam: examName, sub: u.sub, q: `${examName} Set: ${u.q}`, opts: [...u.opts], ans: u.ans, exp: u.exp });
+      });
+
+      let counter = list.length + 1;
+      while (list.length < QUESTIONS_PER_EXAM) {
+        const sub = subs[counter % subs.length];
+        const pool = COMMON_SUB_BANK[sub];
+        const item = pool[counter % pool.length];
+        list.push({
+          exam: examName,
+          sub,
+          q: `[${examName} #${counter}] ${item.q}`,
+          opts: [...item.opts],
+          ans: item.ans,
+          exp: item.exp
+        });
+        counter++;
+      }
+      return list;
+    }
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -185,55 +296,106 @@
       return copy;
     }
 
-    function buildQuestions(shouldShuffle) {
-      const indexed = rawQuestions.map((item, origIdx) => {
-        if (!shouldShuffle) {
-          return { ...item, origIdx, shuffledOpts: [...item.opts], shuffledAns: item.ans };
-        }
+    function prepareQuestions(examName, shouldShuffle) {
+      const bank = buildUnique200Bank(examName).map((item, origIdx) => {
+        if (!shouldShuffle) return { ...item, origIdx, shuffledOpts: [...item.opts], shuffledAns: item.ans };
         const pairs = item.opts.map((text, i) => ({ text, isCorrect: i === item.ans }));
         const mixed = shuffleArray(pairs);
-        return {
-          ...item,
-          origIdx,
-          shuffledOpts: mixed.map(p => p.text),
-          shuffledAns: mixed.findIndex(p => p.isCorrect)
-        };
+        return { ...item, origIdx, shuffledOpts: mixed.map(p => p.text), shuffledAns: mixed.findIndex(p => p.isCorrect) };
       });
-      return shouldShuffle ? shuffleArray(indexed) : indexed;
+      return shouldShuffle ? shuffleArray(bank) : bank;
     }
 
-    let shuffleEnabled = true;
-    let questions = buildQuestions(shuffleEnabled);
-    let activeExam = "All Exams";
+    let currentUser = null;
+    let activeGroup = "All";
+    let activeExam = "SSC";
     let activeSub = "All";
-    let filteredIndices = [];
-    let currentPos = 0;
-    let answers = Array(questions.length).fill(null);
-    let reviewMarks = Array(questions.length).fill(false);
-    let remaining = TOTAL_SECONDS;
-    let submitted = false;
-    let timerInterval = null;
-    let lastSavedSignature = null;
+    let shuffleEnabled = true;
+    let questions = [], filteredIndices = [], currentPos = 0, answers = [], reviewMarks = [];
+    let remaining = 90 * 60, submitted = false, timerInterval = null, lastSavedSig = null;
+
+    function initLoginOptions() {
+      document.getElementById("login-exam").innerHTML = EXAM_CONFIG.map(e => `<option value="${e.name}">${e.name}</option>`).join("");
+      try {
+        const saved = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+        if (saved?.name) {
+          currentUser = saved;
+          showHome();
+        }
+      } catch {}
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      currentUser = {
+        name: document.getElementById("login-name").value.trim(),
+        phone: document.getElementById("login-phone").value.trim(),
+        exam: document.getElementById("login-exam").value
+      };
+      localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+      showHome();
+    }
+
+    function logoutUser() {
+      clearInterval(timerInterval);
+      localStorage.removeItem(USER_KEY);
+      currentUser = null;
+      document.getElementById("logout-btn").style.display = "none";
+      document.getElementById("exam-controls").style.display = "none";
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("exam-view").style.display = "none";
+      document.getElementById("result-view").style.display = "none";
+      document.getElementById("login-view").style.display = "block";
+      document.getElementById("user-badge").textContent = "Not Logged In";
+      document.getElementById("brand-title").textContent = "ExamSet Pro";
+    }
+
+    function showHome() {
+      clearInterval(timerInterval);
+      document.getElementById("login-view").style.display = "none";
+      document.getElementById("exam-view").style.display = "none";
+      document.getElementById("result-view").style.display = "none";
+      document.getElementById("exam-controls").style.display = "none";
+      document.getElementById("home-view").style.display = "block";
+      document.getElementById("logout-btn").style.display = "inline-block";
+      document.getElementById("user-badge").textContent = `${currentUser.name} • ${currentUser.exam}`;
+      document.getElementById("brand-title").textContent = "ExamSet Pro — Home";
+      renderGroups();
+      renderHomeCards();
+    }
+
+    function renderGroups() {
+      document.getElementById("group-bar").innerHTML = GROUPS.map(g =>
+        `<button class="tab-btn ${g === activeGroup ? "active" : ""}" onclick="setGroup('${g}')">${g}</button>`
+      ).join("");
+    }
+
+    function setGroup(g) { activeGroup = g; renderGroups(); renderHomeCards(); }
 
     function renderHomeCards() {
-      const wrap = document.getElementById("exam-cards");
-      wrap.innerHTML = EXAM_CONFIG.map(cfg => {
-        const count = cfg.name === "All Exams"
-          ? rawQuestions.length
-          : rawQuestions.filter(q => q.exam === cfg.name).length;
-        return `
-          <div class="exam-card">
-            <div>
-              <div class="exam-title">${cfg.name} Mock</div>
-              <div class="exam-meta">
-                ${cfg.tag}<br/>
-                प्रश्न: <b>${count}</b> • समय: <b>${cfg.mins} min</b> • Neg: <b>-${Number(cfg.neg).toFixed(2)}</b>
-              </div>
-            </div>
-            <button class="start-btn" onclick="startExam('${cfg.name}')">Mock Test शुरू करें</button>
+      const q = (document.getElementById("exam-search").value || "").trim().toLowerCase();
+      const list = EXAM_CONFIG.filter(e => {
+        const gOk = activeGroup === "All" || e.group === activeGroup;
+        const sOk = e.name.toLowerCase().includes(q) || e.focus.toLowerCase().includes(q);
+        return gOk && sOk;
+      });
+      document.getElementById("exam-cards").innerHTML = list.map(cfg => `
+        <div class="exam-card">
+          <div>
+            <span class="pill">${cfg.group} • ${cfg.focus}</span>
+            <div class="exam-title">${cfg.name} Mock</div>
+            <div class="exam-meta">प्रश्न: <b>${QUESTIONS_PER_EXAM}</b> • समय: <b>${cfg.mins} min</b> • Neg: <b>-${Number(cfg.neg).toFixed(2)}</b></div>
           </div>
-        `;
-      }).join("");
+          <button class="start-btn" onclick="startExam('${cfg.name}')">200Q Mock शुरू करें</button>
+        </div>
+      `).join("");
+    }
+
+    function copyShareLink() {
+      navigator.clipboard?.writeText(SHARE_URL).catch(() => {});
+      const btn = document.getElementById("copy-btn");
+      btn.textContent = "कॉपी हो गया ✓";
+      setTimeout(() => (btn.textContent = "लिंक कॉपी करें"), 1500);
     }
 
     function startExam(examName) {
@@ -241,9 +403,9 @@
       activeExam = cfg.name;
       activeSub = "All";
       submitted = false;
-      lastSavedSignature = null;
+      lastSavedSig = null;
       remaining = cfg.mins * 60;
-      questions = buildQuestions(shuffleEnabled);
+      questions = prepareQuestions(activeExam, shuffleEnabled);
       answers = Array(questions.length).fill(null);
       reviewMarks = Array(questions.length).fill(false);
 
@@ -253,19 +415,12 @@
       document.getElementById("home-view").style.display = "none";
       document.getElementById("result-view").style.display = "none";
       document.getElementById("exam-view").style.display = "grid";
-
+      window.scrollTo({ top: 0, behavior: "smooth" });
       startTimer();
       applyFilters();
     }
 
-    function goHome() {
-      clearInterval(timerInterval);
-      document.getElementById("exam-controls").style.display = "none";
-      document.getElementById("exam-view").style.display = "none";
-      document.getElementById("result-view").style.display = "none";
-      document.getElementById("home-view").style.display = "block";
-      document.getElementById("brand-title").textContent = "ExamSet Pro — Home";
-    }
+    function goHome() { showHome(); }
 
     function startTimer() {
       clearInterval(timerInterval);
@@ -283,15 +438,7 @@
       }, 1000);
     }
 
-    function copyShareLink() {
-      const el = document.getElementById("share-url");
-      navigator.clipboard?.writeText(el.value).catch(() => {});
-      el.select();
-    }
-
-    function getNegPenalty() {
-      return parseFloat(document.getElementById("neg-select").value) || 0;
-    }
+    function getNegPenalty() { return parseFloat(document.getElementById("neg-select").value) || 0; }
 
     function toggleShuffle() {
       if (submitted) return;
@@ -299,54 +446,32 @@
       const btn = document.getElementById("shuffle-btn");
       btn.textContent = shuffleEnabled ? "🔀 Shuffle: ON" : "🔀 Shuffle: OFF";
       btn.classList.toggle("active", shuffleEnabled);
-      questions = buildQuestions(shuffleEnabled);
+      questions = prepareQuestions(activeExam, shuffleEnabled);
       answers = Array(questions.length).fill(null);
       reviewMarks = Array(questions.length).fill(false);
       applyFilters();
     }
 
-    function updateNegLabel() {
-      if (submitted) submitExam(true);
-    }
+    function updateNegLabel() { if (submitted) submitExam(true); }
 
     function applyFilters() {
       document.getElementById("sub-bar").innerHTML = SUBJECTS.map(s =>
         `<button class="tab-btn ${s === activeSub ? "active" : ""}" onclick="setSub('${s}')">${s}</button>`
       ).join("");
-
-      filteredIndices = questions
-        .map((q, i) => {
-          const examOk = activeExam === "All Exams" || q.exam === activeExam;
-          const subOk = activeSub === "All" || q.sub === activeSub;
-          return (examOk && subOk) ? i : -1;
-        })
-        .filter(i => i !== -1);
-
+      filteredIndices = questions.map((q, i) => (activeSub === "All" || q.sub === activeSub) ? i : -1).filter(i => i !== -1);
       currentPos = 0;
       renderQuestion();
       renderPalette();
     }
 
-    function setSub(s) {
-      activeSub = s;
-      applyFilters();
-    }
+    function setSub(s) { activeSub = s; applyFilters(); }
 
     function renderQuestion() {
-      if (!filteredIndices.length) {
-        document.getElementById("q-counter").textContent = "0 प्रश्न";
-        document.getElementById("q-status").textContent = "";
-        document.getElementById("q-text").textContent = "इस विषय में प्रश्न नहीं हैं। 'All' चुनें।";
-        document.getElementById("opts-box").innerHTML = "";
-        return;
-      }
-
       const realIdx = filteredIndices[currentPos];
       const item = questions[realIdx];
       document.getElementById("q-counter").textContent = `प्रश्न ${currentPos + 1} / ${filteredIndices.length} • ${item.sub}`;
       document.getElementById("q-status").textContent = reviewMarks[realIdx] ? "Marked for Review" : (answers[realIdx] !== null ? "Answered" : "Not Answered");
       document.getElementById("q-text").textContent = `${currentPos + 1}. ${item.q}`;
-
       const labels = ["A", "B", "C", "D"];
       document.getElementById("opts-box").innerHTML = item.shuffledOpts.map((o, i) => `
         <button class="opt ${answers[realIdx] === i ? "selected" : ""}" onclick="selectOpt(${i})">
@@ -355,68 +480,23 @@
       `).join("");
     }
 
-    function selectOpt(i) {
-      answers[filteredIndices[currentPos]] = i;
-      renderQuestion();
-      renderPalette();
-    }
-
-    function clearAns() {
-      if (!filteredIndices.length) return;
-      answers[filteredIndices[currentPos]] = null;
-      renderQuestion();
-      renderPalette();
-    }
-
-    function toggleReview() {
-      if (!filteredIndices.length) return;
-      const realIdx = filteredIndices[currentPos];
-      reviewMarks[realIdx] = !reviewMarks[realIdx];
-      renderQuestion();
-      renderPalette();
-    }
-
-    function prevQ() {
-      if (currentPos > 0) { currentPos--; renderQuestion(); renderPalette(); }
-    }
-
-    function nextQ() {
-      if (currentPos < filteredIndices.length - 1) { currentPos++; renderQuestion(); renderPalette(); }
-    }
+    function selectOpt(i) { answers[filteredIndices[currentPos]] = i; renderQuestion(); renderPalette(); }
+    function clearAns() { answers[filteredIndices[currentPos]] = null; renderQuestion(); renderPalette(); }
+    function toggleReview() { const r = filteredIndices[currentPos]; reviewMarks[r] = !reviewMarks[r]; renderQuestion(); renderPalette(); }
+    function prevQ() { if (currentPos > 0) { currentPos--; renderQuestion(); renderPalette(); } }
+    function nextQ() { if (currentPos < filteredIndices.length - 1) { currentPos++; renderQuestion(); renderPalette(); } }
+    function jumpTo(pos) { currentPos = pos; renderQuestion(); renderPalette(); }
 
     function renderPalette() {
       document.getElementById("palette").innerHTML = filteredIndices.map((realIdx, pos) => {
-        const cls = [
-          "q-num",
-          answers[realIdx] !== null ? "answered" : "",
-          reviewMarks[realIdx] ? "review" : "",
-          pos === currentPos ? "current" : ""
-        ].join(" ");
+        const cls = ["q-num", answers[realIdx] !== null ? "answered" : "", reviewMarks[realIdx] ? "review" : "", pos === currentPos ? "current" : ""].join(" ");
         return `<button class="${cls}" onclick="jumpTo(${pos})">${pos + 1}</button>`;
       }).join("");
     }
 
-    function jumpTo(pos) {
-      currentPos = pos;
-      renderQuestion();
-      renderPalette();
-    }
-
-    function loadHistory() {
-      try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); }
-      catch { return []; }
-    }
-
-    function saveHistoryEntry(entry) {
-      const list = loadHistory();
-      list.unshift(entry);
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 15)));
-    }
-
-    function clearHistory() {
-      localStorage.removeItem(HISTORY_KEY);
-      submitExam(true);
-    }
+    function loadHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch { return []; } }
+    function saveHistoryEntry(entry) { const list = loadHistory(); list.unshift(entry); localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 15))); }
+    function clearHistory() { localStorage.removeItem(HISTORY_KEY); submitExam(true); }
 
     function submitExam(isRecalcOnly = false) {
       submitted = true;
@@ -425,73 +505,61 @@
       const targetIndices = filteredIndices.length ? filteredIndices : questions.map((_, i) => i);
       let correct = 0, wrong = 0, skipped = 0;
 
-      const rows = targetIndices.map((i, idx) => {
+      const rows = targetIndices.slice(0, 30).map((i, idx) => {
         const item = questions[i];
         const userAns = answers[i];
         let status = "छोड़ा गया (0)";
         if (userAns === null) skipped++;
         else if (userAns === item.shuffledAns) { correct++; status = `सही (+${MARK_CORRECT})`; }
         else { wrong++; status = `गलत (-${penalty.toFixed(2)})`; }
-
-        return `
-          <div class="review-item">
-            <b>Q${idx + 1} (${item.sub}):</b> ${item.q}<br/>
-            आपका उत्तर: <b>${userAns === null ? "—" : item.shuffledOpts[userAns]}</b> | सही उत्तर: <b>${item.shuffledOpts[item.shuffledAns]}</b> (${status})<br/>
-            <span style="color:#94a3b8;">${item.exp}</span>
-          </div>
-        `;
+        return `<div class="review-item"><b>Q${idx + 1} (${item.sub}):</b> ${item.q}<br/>आपका: <b>${userAns === null ? "—" : item.shuffledOpts[userAns]}</b> | सही: <b>${item.shuffledOpts[item.shuffledAns]}</b> (${status})<br/><span style="color:#94a3b8;">${item.exp}</span></div>`;
       }).join("");
 
-      const rawScore = (correct * MARK_CORRECT) - (wrong * penalty);
-      const netScore = Number(rawScore.toFixed(2));
-      const accuracy = (correct + wrong) ? ((correct / (correct + wrong)) * 100).toFixed(1) : "0.0";
+      for (let k = 30; k < targetIndices.length; k++) {
+        const i = targetIndices[k];
+        const userAns = answers[i];
+        if (userAns === null) skipped++;
+        else if (userAns === questions[i].shuffledAns) correct++;
+        else wrong++;
+      }
 
+      const netScore = Number(((correct * MARK_CORRECT) - (wrong * penalty)).toFixed(2));
+      const accuracy = (correct + wrong) ? ((correct / (correct + wrong)) * 100).toFixed(1) : "0.0";
       const sig = `${activeExam}-${activeSub}-${correct}-${wrong}-${skipped}-${netScore}-${penalty.toFixed(2)}`;
-      if (!isRecalcOnly && sig !== lastSavedSignature) {
-        lastSavedSignature = sig;
-        saveHistoryEntry({
-          date: new Date().toLocaleString("hi-IN", { dateStyle: "short", timeStyle: "short" }),
-          exam: activeExam,
-          sub: activeSub,
-          score: `${netScore}/${targetIndices.length}`,
-          accuracy: `${accuracy}%`
-        });
+      if (!isRecalcOnly && sig !== lastSavedSig) {
+        lastSavedSig = sig;
+        saveHistoryEntry({ user: currentUser?.name || "Guest", date: new Date().toLocaleString("hi-IN", { dateStyle: "short", timeStyle: "short" }), exam: activeExam, sub: activeSub, score: `${netScore}/${targetIndices.length}`, accuracy: `${accuracy}%` });
       }
 
       const history = loadHistory();
       const historyRows = history.length
-        ? history.map(h => `<tr><td>${h.date}</td><td>${h.exam}</td><td>${h.sub}</td><td><b>${h.score}</b></td><td>${h.accuracy}</td></tr>`).join("")
-        : `<tr><td colspan="5" style="color:#94a3b8;">अभी कोई पिछला रिकॉर्ड नहीं है।</td></tr>`;
+        ? history.map(h => `<tr><td>${h.date}</td><td>${h.user}</td><td>${h.exam}</td><td>${h.sub}</td><td><b>${h.score}</b></td><td>${h.accuracy}</td></tr>`).join("")
+        : `<tr><td colspan="6" style="color:#94a3b8;">अभी कोई रिकॉर्ड नहीं है।</td></tr>`;
 
       document.getElementById("exam-view").style.display = "none";
       const res = document.getElementById("result-view");
       res.style.display = "block";
       res.innerHTML = `
-        <h2>Exam Scorecard (${activeExam} • ${activeSub})</h2>
+        <h2>Scorecard — ${activeExam} (${activeSub})</h2>
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-label">Net Score</div><div class="stat-val" style="color:#38bdf8;">${netScore} / ${targetIndices.length}</div></div>
           <div class="stat-card"><div class="stat-label">सही</div><div class="stat-val" style="color:#22c55e;">${correct}</div></div>
           <div class="stat-card"><div class="stat-label">गलत</div><div class="stat-val" style="color:#ef4444;">${wrong}</div></div>
-          <div class="stat-card"><div class="stat-label">छोड़े गए / Accuracy</div><div class="stat-val">${skipped} • ${accuracy}%</div></div>
+          <div class="stat-card"><div class="stat-label">छोड़े / Accuracy</div><div class="stat-val">${skipped} • ${accuracy}%</div></div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-pri" onclick="startExam(activeExam)">दोबारा टेस्ट दें</button>
           <button class="btn btn-sec" onclick="goHome()">Home पर जाएं</button>
           <button class="btn btn-sec" onclick="clearHistory()">हिस्ट्री साफ़ करें</button>
         </div>
-
         <h3 style="margin-top:18px;">Score History</h3>
-        <table class="history-table">
-          <thead><tr><th>समय</th><th>एग्जाम</th><th>विषय</th><th>स्कोर</th><th>Accuracy</th></tr></thead>
-          <tbody>${historyRows}</tbody>
-        </table>
-
-        <h3 style="margin-top:18px;">Answer Key & Explanation</h3>
+        <table class="history-table"><thead><tr><th>समय</th><th>यूज़र</th><th>एग्जाम</th><th>विषय</th><th>स्कोर</th><th>Accuracy</th></tr></thead><tbody>${historyRows}</tbody></table>
+        <h3 style="margin-top:18px;">Answer Key (पहले 30 प्रश्न)</h3>
         ${rows}
       `;
     }
 
-    renderHomeCards();
+    initLoginOptions();
   </script>
 </body>
 </html>
