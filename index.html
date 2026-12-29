@@ -252,6 +252,97 @@ function openGoogleForm() {
         { sub: "Science", q: "प्रकाश वर्ष किसका मात्रक है?", opts: ["समय", "तीव्रता", "दूरी", "वेग"], ans: 2, exp: "दूरी की इकाई है।" }
       ]
     };
+const SSC_GD_QUESTIONS = [
+  // Reasoning (20)
+  { id: "gd-r-01", sub: "Reasoning", q: "पुस्तक : पृष्ठ :: दीवार : ?", opts: ["सीमेंट", "ईंट", "घर", "रंग"], ans: 1 },
+  { id: "gd-r-02", sub: "Reasoning", q: "4, 9, 19, 39, 79, ?", opts: ["119", "139", "159", "169"], ans: 2 },
+  { id: "gd-r-03", sub: "Reasoning", q: "ROAD → TPBF, तो PARK → ?", opts: ["RCTM", "RCTL", "QCTL", "RCRM"], ans: 0 },
+  { id: "gd-r-04", sub: "Reasoning", q: "भिन्न चुनें: (A) ताँबा (B) लोहा (C) पीतल (D) एल्युमिनियम", opts: ["ताँबा", "लोहा", "पीतल", "एल्युमिनियम"], ans: 2 },
+  { id: "gd-r-05", sub: "Reasoning", q: "3 किमी पूर्व, फिर दाएँ 4 किमी; प्रारंभिक बिंदु से न्यूनतम दूरी?", opts: ["5 किमी", "6 किमी", "7 किमी", "12 किमी"], ans: 0 },
+  { id: "gd-r-06", sub: "Reasoning", q: "घड़ी : समय :: थर्मामीटर : ?", opts: ["दूरी", "तापमान", "भार", "दाब"], ans: 1 },
+  { id: "gd-r-07", sub: "Reasoning", q: "5, 11, 23, 47, 95, ?", opts: ["189", "190", "191", "192"], ans: 2 },
+  { id: "gd-r-08", sub: "Reasoning", q: "CAT → DBU, तो DOG → ?", opts: ["EPH", "EOJ", "FPI", "CNH"], ans: 0 },
+  { id: "gd-r-09", sub: "Reasoning", q: "भिन्न चुनें: (A) मंगल (B) शुक्र (C) चंद्रमा (D) शनि", opts: ["मंगल", "शुक्र", "चंद्रमा", "शनि"], ans: 2 },
+  { id: "gd-r-10", sub: "Reasoning", q: "2, 6, 12, 20, 30, ?", opts: ["36", "40", "42", "48"], ans: 2 },
+  { id: "gd-r-11", sub: "Reasoning", q: "भारत : नई दिल्ली :: जापान : ?", opts: ["बीजिंग", "सियोल", "टोक्यो", "बैंकॉक"], ans: 2 },
+  { id: "gd-r-12", sub: "Reasoning", q: "1, 4, 9, 16, 25, ?", opts: ["30", "35", "36", "49"], ans: 2 },
+  { id: "gd-r-13", sub: "Reasoning", q: "6 किमी उत्तर, फिर बाएँ 8 किमी; प्रारंभिक बिंदु से दूरी?", opts: ["14 किमी", "12 किमी", "10 किमी", "2 किमी"], ans: 2 },
+  { id: "gd-r-14", sub: "Reasoning", q: "भिन्न चुनें: (A) वर्ग (B) आयत (C) त्रिभुज (D) गोला", opts: ["वर्ग", "आयत", "त्रिभुज", "गोला"], ans: 3 },
+  { id: "gd-r-15", sub: "Reasoning", q: "PEN → QFO, तो MAP → ?", opts: ["NBQ", "LZO", "NCQ", "MBQ"], ans: 0 },
+  { id: "gd-r-16", sub: "Reasoning", q: "100, 90, 81, 73, 66, ?", opts: ["60", "59", "61", "58"], ans: 0 },
+  { id: "gd-r-17", sub: "Reasoning", q: "डॉक्टर : अस्पताल :: शिक्षक : ?", opts: ["बैंक", "स्कूल", "कोर्ट", "स्टेशन"], ans: 1 },
+  { id: "gd-r-18", sub: "Reasoning", q: "A=1, B=2... में BAT का योग?", opts: ["21", "22", "23", "24"], ans: 2 },
+  { id: "gd-r-19", sub: "Reasoning", q: "7, 14, 28, 56, ?", opts: ["84", "98", "112", "124"], ans: 2 },
+  { id: "gd-r-20", sub: "Reasoning", q: "भिन्न चुनें: (A) गेहूँ (B) चावल (C) मक्का (D) यूरिया", opts: ["गेहूँ", "चावल", "मक्का", "यूरिया"], ans: 3 },
+
+  // GK / CA (20)
+  { id: "gd-gk-01", sub: "GK", q: "ग्राम पंचायतों का संगठन किस अनुच्छेद में है?", opts: ["36", "40", "44", "51"], ans: 1 },
+  { id: "gd-gk-02", sub: "GK", q: "संवैधानिक उपचारों का अधिकार किस अनुच्छेद में है?", opts: ["19", "21", "32", "44"], ans: 2 },
+  { id: "gd-gk-03", sub: "GK", q: "मौलिक कर्तव्य किस संशोधन से जुड़े?", opts: ["42वाँ", "44वाँ", "52वाँ", "61वाँ"], ans: 0 },
+  { id: "gd-gk-04", sub: "GK", q: "खजुराहो के मंदिर किस राज्य में हैं?", opts: ["राजस्थान", "उत्तर प्रदेश", "मध्य प्रदेश", "गुजरात"], ans: 2 },
+  { id: "gd-gk-05", sub: "GK", q: "सांची का स्तूप किस राज्य में है?", opts: ["बिहार", "मध्य प्रदेश", "उत्तर प्रदेश", "ओडिशा"], ans: 1 },
+  { id: "gd-gk-06", sub: "GK", q: "भारत की सबसे लंबी तटरेखा किस राज्य की है?", opts: ["महाराष्ट्र", "आंध्र प्रदेश", "गुजरात", "तमिलनाडु"], ans: 2 },
+  { id: "gd-gk-07", sub: "GK", q: "अरब सागर में गिरने वाली नदी कौन-सी है?", opts: ["गोदावरी", "कृष्णा", "ताप्ती", "महानदी"], ans: 2 },
+  { id: "gd-gk-08", sub: "GK", q: "बंगाल की खाड़ी में गिरने वाली नदी कौन-सी है?", opts: ["नर्मदा", "ताप्ती", "महानदी", "साबरमती"], ans: 2 },
+  { id: "gd-gk-09", sub: "GK", q: "पानीपत का प्रथम युद्ध कब हुआ?", opts: ["1526", "1556", "1761", "1757"], ans: 0 },
+  { id: "gd-gk-10", sub: "GK", q: "असहयोग आंदोलन किस वर्ष शुरू हुआ?", opts: ["1919", "1920", "1922", "1930"], ans: 1 },
+  { id: "gd-gk-11", sub: "GK", q: "आर्य समाज की स्थापना किसने की?", opts: ["राजा राममोहन राय", "स्वामी विवेकानंद", "दयानंद सरस्वती", "ईश्वरचंद्र विद्यासागर"], ans: 2 },
+  { id: "gd-gk-12", sub: "GK", q: "विद्युत धारा का SI मात्रक क्या है?", opts: ["वोल्ट", "ओम", "एम्पीयर", "वाट"], ans: 2 },
+  { id: "gd-gk-13", sub: "GK", q: "ध्वनि की प्रबलता किससे मापी जाती है?", opts: ["हर्ट्ज़", "डेसिबल", "जूल", "पास्कल"], ans: 1 },
+  { id: "gd-gk-14", sub: "GK", q: "रक्त का थक्का जमाने में सहायक विटामिन?", opts: ["A", "C", "D", "K"], ans: 3 },
+  { id: "gd-gk-15", sub: "GK", q: "विटामिन C की कमी से कौन-सा रोग होता है?", opts: ["रतौंधी", "स्कर्वी", "बेरी-बेरी", "रिकेट्स"], ans: 1 },
+  { id: "gd-gk-16", sub: "GK", q: "भारत में चुनाव आयोग किस भाग में है?", opts: ["XII", "XV", "XVII", "XX"], ans: 1 },
+  { id: "gd-gk-17", sub: "CA", q: "'PM Vishwakarma' योजना किससे संबंधित है?", opts: ["बड़े उद्योग", "कारीगर व शिल्पकार", "आईटी", "विदेशी निवेश"], ans: 1 },
+  { id: "gd-gk-18", sub: "GK", q: "भारत का सर्वोच्च नागरिक सम्मान कौन-सा है?", opts: ["पद्म विभूषण", "पद्म भूषण", "भारत रत्न", "पद्म श्री"], ans: 2 },
+  { id: "gd-gk-19", sub: "GK", q: "'सत्यमेव जयते' कहाँ से लिया गया है?", opts: ["ऋग्वेद", "मुंडकोपनिषद", "कठोपनिषद", "मनुस्मृति"], ans: 1 },
+  { id: "gd-gk-20", sub: "GK", q: "पृथ्वी के सबसे नजदीक तारा कौन-सा है?", opts: ["प्रॉक्सिमा सेंटॉरी", "सूर्य", "सीरियस", "ध्रुव तारा"], ans: 1 },
+
+  // Math (20)
+  { id: "gd-m-01", sub: "Math", q: "CP ₹500, SP ₹575; लाभ %?", opts: ["10%", "12%", "15%", "20%"], ans: 2 },
+  { id: "gd-m-02", sub: "Math", q: "CP ₹250, SP ₹300; लाभ %?", opts: ["15%", "18%", "20%", "25%"], ans: 2 },
+  { id: "gd-m-03", sub: "Math", q: "MP ₹800 पर 15% छूट; SP?", opts: ["₹640", "₹660", "₹680", "₹720"], ans: 2 },
+  { id: "gd-m-04", sub: "Math", q: "A:B = 4:5, A = ₹20,000; B?", opts: ["₹22,000", "₹24,000", "₹25,000", "₹26,000"], ans: 2 },
+  { id: "gd-m-05", sub: "Math", q: "A:B = 2:3, B:C = 4:5; A:C?", opts: ["8:15", "2:5", "6:15", "4:9"], ans: 0 },
+  { id: "gd-m-06", sub: "Math", q: "अनुपात 5:7, HCF = 6; LCM?", opts: ["120", "180", "210", "240"], ans: 2 },
+  { id: "gd-m-07", sub: "Math", q: "5 संख्याओं का औसत 24; योग?", opts: ["100", "110", "120", "140"], ans: 2 },
+  { id: "gd-m-08", sub: "Math", q: "8 संख्याओं का औसत 15; योग?", opts: ["105", "115", "120", "135"], ans: 2 },
+  { id: "gd-m-09", sub: "Math", q: "₹5,000 पर 8% दर से 2 वर्ष का SI?", opts: ["₹600", "₹700", "₹800", "₹900"], ans: 2 },
+  { id: "gd-m-10", sub: "Math", q: "₹4,000 पर 5% दर से 3 वर्ष का SI?", opts: ["₹500", "₹600", "₹700", "₹800"], ans: 1 },
+  { id: "gd-m-11", sub: "Math", q: "₹6,000 पर 10% दर से 2 वर्ष का SI?", opts: ["₹600", "₹900", "₹1,200", "₹1,500"], ans: 2 },
+  { id: "gd-m-12", sub: "Math", q: "₹3,000 पर 10% दर से 2 वर्ष का SI?", opts: ["₹300", "₹500", "₹600", "₹900"], ans: 2 },
+  { id: "gd-m-13", sub: "Math", q: "किसी संख्या का 35% = 140; संख्या?", opts: ["360", "380", "400", "420"], ans: 2 },
+  { id: "gd-m-14", sub: "Math", q: "72 km/h चाल = ? m/s", opts: ["15", "18", "20", "25"], ans: 2 },
+  { id: "gd-m-15", sub: "Math", q: "60 km/h से 2.5 घंटे में दूरी?", opts: ["120 km", "140 km", "150 km", "180 km"], ans: 2 },
+  { id: "gd-m-16", sub: "Math", q: "A 12 दिन, B 18 दिन; साथ में?", opts: ["6 दिन", "7.2 दिन", "8 दिन", "9 दिन"], ans: 1 },
+  { id: "gd-m-17", sub: "Math", q: "12 पुरुष 15 दिन; 10 दिन में कितने पुरुष?", opts: ["14", "16", "18", "20"], ans: 2 },
+  { id: "gd-m-18", sub: "Math", q: "वर्ग की भुजा 9 सेमी; क्षेत्रफल?", opts: ["18 cm²", "36 cm²", "72 cm²", "81 cm²"], ans: 3 },
+  { id: "gd-m-19", sub: "Math", q: "समबाहु त्रिभुज भुजा 8 सेमी; परिमाप?", opts: ["16 cm", "24 cm", "32 cm", "64 cm"], ans: 1 },
+  { id: "gd-m-20", sub: "Math", q: "√625 + √144 = ?", opts: ["35", "37", "39", "41"], ans: 1 },
+
+  // Hindi (10)
+  { id: "gd-hi-01", sub: "Hindi", q: "'अमृत' का पर्यायवाची:", opts: ["विष", "सुधा", "नीर", "अनल"], ans: 1 },
+  { id: "gd-hi-02", sub: "Hindi", q: "'सूर्य' का पर्यायवाची:", opts: ["शशि", "भानु", "वारि", "अद्रि"], ans: 1 },
+  { id: "gd-hi-03", sub: "Hindi", q: "'उदय' का विलोम:", opts: ["प्रातः", "अस्त", "सांझ", "नया"], ans: 1 },
+  { id: "gd-hi-04", sub: "Hindi", q: "'कृत्रिम' का विलोम:", opts: ["नकली", "प्राकृतिक", "कठोर", "सरल"], ans: 1 },
+  { id: "gd-hi-05", sub: "Hindi", q: "'आँखों का तारा होना' मुहावरे का अर्थ:", opts: ["दूर होना", "बहुत प्यारा होना", "धोखा देना", "गुस्सा आना"], ans: 1 },
+  { id: "gd-hi-06", sub: "Hindi", q: "'अक्ल का दुश्मन':", opts: ["चालाक", "मूर्ख", "साहसी", "आलसी"], ans: 1 },
+  { id: "gd-hi-07", sub: "Hindi", q: "शुद्ध वर्तनी:", opts: ["उज्जवल", "उज्ज्वल", "उज्वल", "उज्जवल"], ans: 1 },
+  { id: "gd-hi-08", sub: "Hindi", q: "शुद्ध वर्तनी:", opts: ["कवित्री", "कवियित्री", "कवयित्री", "कवयत्री"], ans: 2 },
+  { id: "gd-hi-09", sub: "Hindi", q: "'जो सब कुछ जानता हो':", opts: ["अल्पज्ञ", "सर्वज्ञ", "अज्ञानी", "विद्वान"], ans: 1 },
+  { id: "gd-hi-10", sub: "Hindi", q: "'जिसका कोई शत्रु न जन्मा हो':", opts: ["अजेय", "अजातशत्रु", "अनादि", "अमर"], ans: 1 },
+
+  // English (10)
+  { id: "gd-en-01", sub: "English", q: "Synonym of RAPID:", opts: ["Slow", "Fast", "Weak", "Late"], ans: 1 },
+  { id: "gd-en-02", sub: "English", q: "Antonym of ANCIENT:", opts: ["Old", "Modern", "Past", "Rare"], ans: 1 },
+  { id: "gd-en-03", sub: "English", q: "Synonym of BRAVE:", opts: ["Coward", "Bold", "Shy", "Lazy"], ans: 1 },
+  { id: "gd-en-04", sub: "English", q: "Antonym of EXPAND:", opts: ["Grow", "Contract", "Widen", "Spread"], ans: 1 },
+  { id: "gd-en-05", sub: "English", q: "One word for 'A person who writes books':", opts: ["Poet", "Author", "Editor", "Actor"], ans: 1 },
+  { id: "gd-en-06", sub: "English", q: "Idiom 'Once in a blue moon':", opts: ["Very often", "Very rarely", "Every night", "At noon"], ans: 1 },
+  { id: "gd-en-07", sub: "English", q: "Correct spelling:", opts: ["Accomodate", "Accommodate", "Acommodate", "Accommadate"], ans: 1 },
+  { id: "gd-en-08", sub: "English", q: "Fill in the blank: He ___ to school daily.", opts: ["go", "goes", "going", "gone"], ans: 1 },
+  { id: "gd-en-09", sub: "English", q: "Synonym of BRIEF:", opts: ["Long", "Short", "Deep", "Wide"], ans: 1 },
+  { id: "gd-en-10", sub: "English", q: "Antonym of VICTORY:", opts: ["Triumph", "Defeat", "Success", "Gain"], ans: 1 }
+];
 
     const COMMON_SUB_BANK = {
       Math: [
@@ -306,6 +397,26 @@ function openGoogleForm() {
       }
       return list;
     }
+function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
+  const seen = new Set();
+  const unique = [];
+
+  for (const item of pool) {
+    const key = item?.id || (item?.q || "").trim().toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    unique.push({
+      exam: "SSC GD",
+      sub: item.sub || "GK",
+      q: item.q,
+      opts: Array.isArray(item.opts) ? item.opts : [],
+      ans: item.ans,
+      exp: item.exp || ""
+    });
+  }
+
+  return unique.slice(0, 80);
+}
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -317,14 +428,27 @@ function openGoogleForm() {
     }
 
     function prepareQuestions(examName, shouldShuffle) {
-      const bank = buildUnique200Bank(examName).map((item, origIdx) => {
-        if (!shouldShuffle) return { ...item, origIdx, shuffledOpts: [...item.opts], shuffledAns: item.ans };
-        const pairs = item.opts.map((text, i) => ({ text, isCorrect: i === item.ans }));
-        const mixed = shuffleArray(pairs);
-        return { ...item, origIdx, shuffledOpts: mixed.map(p => p.text), shuffledAns: mixed.findIndex(p => p.isCorrect) };
-      });
-      return shouldShuffle ? shuffleArray(bank) : bank;
+  const rawBank = (examName === "SSC GD")
+    ? getVerifiedSscGdSet(SSC_GD_QUESTIONS)
+    : buildUnique200Bank(examName);
+
+  const bank = rawBank.map((item, origIdx) => {
+    if (!shouldShuffle) {
+      return { ...item, origIdx, shuffledOpts: [...item.opts], shuffledAns: item.ans };
     }
+    const pairs = item.opts.map((text, i) => ({ text, isCorrect: i === item.ans }));
+    const mixed = shuffleArray(pairs);
+    return {
+      ...item,
+      origIdx,
+      shuffledOpts: mixed.map(p => p.text),
+      shuffledAns: mixed.findIndex(p => p.isCorrect)
+    };
+  });
+
+  return shouldShuffle ? shuffleArray(bank) : bank;
+}
+
 
     let currentUser = null;
     let activeGroup = "All";
