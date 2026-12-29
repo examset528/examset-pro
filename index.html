@@ -416,7 +416,8 @@ function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
       q: item.q,
       opts: Array.isArray(item.opts) ? item.opts : [],
       ans: item.ans,
-      exp: item.exp || ""
+      exp: item.exp || "सही उत्तर: " + (Array.isArray(item.opts) ? item.opts[item.ans] : "") + "।"
+
     });
   }
 
@@ -536,7 +537,8 @@ function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
       <div class="exam-meta">प्रश्न: <b>${cfg.name === "SSC GD" ? 80 : QUESTIONS_PER_EXAM}</b> • समय: <b>${cfg.mins}</b> min • Neg: <b>-${Number(cfg.neg).toFixed(2)}</b></div>
    
           </div>
-          <button class="start-btn" onclick="startExam('${cfg.name}')">80Q Mock शुरू करें</button>
+          <button class="start-btn" onclick="startExam('${cfg.name}')">${cfg.name === "SSC GD" ? 80 : QUESTIONS_PER_EXAM}Q Mock शुरू करें</button>
+
         </div>
       `).join("");
     }
@@ -662,7 +664,9 @@ function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
         if (userAns === null) skipped++;
         else if (userAns === item.shuffledAns) { correct++; status = `सही (+${MARK_CORRECT})`; }
         else { wrong++; status = `गलत (-${penalty.toFixed(2)})`; }
-        return `<div class="review-item"><b>Q${idx + 1} (${item.sub}):</b> ${item.q}<br/>आपका: <b>${userAns === null ? "—" : item.shuffledOpts[userAns]}</b> | सही: <b>${item.shuffledOpts[item.shuffledAns]}</b> (${status})<br/><span style="color:#94a3b8;">${item.exp}</span></div>`;
+        const expText = item.exp || "इस प्रश्न की व्याख्या अभी उपलब्ध नहीं है।";
+return `<div class="review-item"><b>Q${idx + 1} (${item.sub}):</b> ${item.q}<br/>आपका: <b>${userAns === null ? "—" : item.shuffledOpts[userAns]}</b> | सही: <b>${item.shuffledOpts[item.shuffledAns]}</b> (${status})<div style="margin-top:6px; padding:7px 10px; background:rgba(56,189,248,0.12); border-left:3px solid #38bdf8; border-radius:4px; color:#e2e8f0; font-size:13px;"><b>व्याख्या:</b> ${expText}</div></div>`;
+
       }).join("");
 
       for (let k = 30; k < targetIndices.length; k++) {
