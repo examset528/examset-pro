@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
   <title>ExamSet Pro — Exam-wise 200Q CBT</title>
- <link rel="icon" type="image/png" href="file_000000000e5c9212b12e0772162c3523.png">
-<link rel="apple-touch-icon" href="file_000000000e5c9212b12e0772162c3523.png">
-<link rel="manifest" href="manifest.json"> 
+  <link rel="icon" type="image/png" href="file_000000000e5c9212b12e0772162c3523.png">
+  <link rel="apple-touch-icon" href="file_000000000e5c9212b12e0772162c3523.png">
+  <link rel="manifest" href="manifest.json">
   <style>
     :root {
       --bg: #0f172a; --panel: #1e293b; --card: #0f172a; --border: #334155;
@@ -96,13 +96,12 @@
           <option value="0">Neg: 0 (No Penalty)</option>
         </select>
         <div class="timer-pill" id="exam-timer">⏱ 90:00</div>
-        <button class="submit-btn" onclick="submitExam()">Submit Test</button>
+        <button class="submit-btn" onclick="confirmAndSubmit()">Submit Test</button>
       </div>
       <button class="small-btn" id="logout-btn" style="display:none;" onclick="logoutUser()">Logout</button>
     </div>
   </header>
 
-  <!-- LOGIN SCREEN -->
   <main class="container" id="login-view">
     <section class="panel login-box">
       <h1>ExamSet Pro Login</h1>
@@ -121,16 +120,15 @@
           <select id="login-exam"></select>
         </div>
         <button class="btn btn-pri" style="width:100%;" type="submit">Login & Home खोलें</button>
-      </form><div id="join-box" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-  <button class="btn btn-sec" type="button" onclick="openGoogleForm()">Google Form से रजिस्टर करें</button>
-  <span class="note" id="join-hint">जुड़ने वालों की गिनती Google Sheet में दिखेगी।</span>
-</div>
-
+      </form>
+      <div id="join-box" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-sec" type="button" onclick="openGoogleForm()">Google Form से रजिस्टर करें</button>
+        <span class="note" id="join-hint">जुड़ने वालों की गिनती Google Sheet में दिखेगी।</span>
+      </div>
       <div class="note">ब्राउज़र में Add to Home screen से ऐप की तरह इस्तेमाल करें।</div>
     </section>
   </main>
 
-  <!-- HOME SCREEN -->
   <main class="container" id="home-view" style="display:none;">
     <section class="hero">
       <h1>Exam-wise 200-प्रश्न Mock Test Dashboard</h1>
@@ -147,25 +145,25 @@
       <input class="search-input" id="exam-search" placeholder="एग्जाम खोजें (SSC, CGL, Railway, JSSC, BPSC, Police)..." oninput="renderHomeCards()" />
       <button class="small-btn" id="copy-btn" onclick="copyShareLink()">लिंक कॉपी करें</button>
     </div>
-<div id="student-dashboard" style="margin:14px 0; padding:14px; border-radius:12px; background:rgba(15,23,42,0.75); border:1px solid rgba(148,163,184,0.25);">
-  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-    <div>
-      <div style="font-size:15px; font-weight:700; color:#f8fafc;">Student Dashboard</div>
-      <div id="dash-subtitle" style="font-size:12px; color:#94a3b8;">आपकी हाल की प्रैक्टिस समरी</div>
+
+    <div id="student-dashboard" style="margin:14px 0; padding:14px; border-radius:12px; background:rgba(15,23,42,0.75); border:1px solid rgba(148,163,184,0.25);">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <div>
+          <div style="font-size:15px; font-weight:700; color:#f8fafc;">Student Dashboard</div>
+          <div id="dash-subtitle" style="font-size:12px; color:#94a3b8;">आपकी हाल की प्रैक्टिस समरी</div>
+        </div>
+        <button id="dash-repeat-btn" class="btn btn-pri" style="display:none; padding:6px 12px; font-size:13px;">आखिरी टेस्ट दोहराएं</button>
+      </div>
+      <div class="stats-grid" style="margin-top:0;">
+        <div class="stat-card"><div class="stat-label">Total Tests</div><div id="dash-total" class="stat-val">0</div></div>
+        <div class="stat-card"><div class="stat-label">Avg Accuracy</div><div id="dash-acc" class="stat-val">0%</div></div>
+        <div class="stat-card"><div class="stat-label">Last Score</div><div id="dash-last" class="stat-val">—</div></div>
+      </div>
     </div>
-    <button id="dash-repeat-btn" class="btn btn-pri" style="display:none; padding:6px 12px; font-size:13px;">आखिरी टेस्ट दोहराएं</button>
-  </div>
-  <div class="stats-grid" style="margin-top:0;">
-    <div class="stat-card"><div class="stat-label">Total Tests</div><div id="dash-total" class="stat-val">0</div></div>
-    <div class="stat-card"><div class="stat-label">Avg Accuracy</div><div id="dash-acc" class="stat-val">0%</div></div>
-    <div class="stat-card"><div class="stat-label">Last Score</div><div id="dash-last" class="stat-val">—</div></div>
-  </div>
-</div>
 
     <section class="exam-grid" id="exam-cards"></section>
   </main>
 
-  <!-- EXAM CBT SCREEN -->
   <main class="container layout" id="exam-view" style="display:none;">
     <section class="panel">
       <div class="tabs" id="sub-bar"></div>
@@ -195,29 +193,26 @@
     </aside>
   </main>
 
-  <!-- RESULT SCREEN -->
   <section class="container panel" id="result-view" style="display:none;"></section>
 
   <script>
     const SHARE_URL = "https://examset528.github.io/examset-pro/";
     const JOIN_FORM_URL = "https://forms.gle/aSqGyzWhzv7tMw797";
 
-
-function openGoogleForm() {
-  const hint = document.getElementById("join-hint");
-  if (!JOIN_FORM_URL || JOIN_FORM_URL.includes("YOUR_FORM_ID")) {
-    if (hint) hint.textContent = "पहले JOIN_FORM_URL में अपना असली Google Form लिंक डालें।";
-    else alert("पहले JOIN_FORM_URL में अपना असली Google Form लिंक डालें।");
-    return;
-  }
-  window.open(JOIN_FORM_URL, "_blank", "noopener,noreferrer");
-}
+    function openGoogleForm() {
+      const hint = document.getElementById("join-hint");
+      if (!JOIN_FORM_URL || JOIN_FORM_URL.includes("YOUR_FORM_ID")) {
+        if (hint) hint.textContent = "पहले JOIN_FORM_URL में अपना असली Google Form लिंक डालें।";
+        else alert("पहले JOIN_FORM_URL में अपना असली Google Form लिंक डालें।");
+        return;
+      }
+      window.open(JOIN_FORM_URL, "_blank", "noopener,noreferrer");
+    }
 
     const QUESTIONS_PER_EXAM = 200;
     const MARK_CORRECT = 1;
     const USER_KEY = "examset_pro_user_v2";
     const HISTORY_KEY = "examset_pro_history_v4";
-
     const GROUPS = ["All", "SSC", "Railway", "State", "Defence & Police", "Bank"];
 
     const EXAM_CONFIG = [
@@ -243,7 +238,6 @@ function openGoogleForm() {
 
     const SUBJECTS = ["All", "Math", "Reasoning", "GK", "Science", "CA", "Hindi", "English"];
 
-    // हर एग्जाम के लिए अलग-अलग कोर प्रश्न (CA में National + State शामिल)
     const EXAM_UNIQUE_BANKS = {
       "SSC": [
         { sub: "GK", q: "भारत में 'संविधान दिवस' कब मनाया जाता है?", opts: ["15 अगस्त", "26 जनवरी", "26 नवंबर", "2 अक्टूबर"], ans: 2, exp: "26 नवंबर 1949 को संविधान अंगीकृत किया गया था।" },
@@ -266,102 +260,94 @@ function openGoogleForm() {
         { sub: "Science", q: "प्रकाश वर्ष किसका मात्रक है?", opts: ["समय", "तीव्रता", "दूरी", "वेग"], ans: 2, exp: "दूरी की इकाई है।" }
       ]
     };
-const SSC_GD_QUESTIONS = [
-  // Reasoning (20)
-  { id: "gd-r-01", sub: "Reasoning", q: "पुस्तक : पृष्ठ :: दीवार : ?", opts: ["सीमेंट", "ईंट", "घर", "रंग"], ans: 1 },
-  { id: "gd-r-02", sub: "Reasoning", q: "4, 9, 19, 39, 79, ?", opts: ["119", "139", "159", "169"], ans: 2 },
-  { id: "gd-r-03", sub: "Reasoning", q: "ROAD → TPBF, तो PARK → ?", opts: ["RCTM", "RCTL", "QCTL", "RCRM"], ans: 0 },
-  { id: "gd-r-04", sub: "Reasoning", q: "भिन्न चुनें: (A) ताँबा (B) लोहा (C) पीतल (D) एल्युमिनियम", opts: ["ताँबा", "लोहा", "पीतल", "एल्युमिनियम"], ans: 2 },
-  { id: "gd-r-05", sub: "Reasoning", q: "3 किमी पूर्व, फिर दाएँ 4 किमी; प्रारंभिक बिंदु से न्यूनतम दूरी?", opts: ["5 किमी", "6 किमी", "7 किमी", "12 किमी"], ans: 0 },
-  { id: "gd-r-06", sub: "Reasoning", q: "घड़ी : समय :: थर्मामीटर : ?", opts: ["दूरी", "तापमान", "भार", "दाब"], ans: 1 },
-  { id: "gd-r-07", sub: "Reasoning", q: "5, 11, 23, 47, 95, ?", opts: ["189", "190", "191", "192"], ans: 2 },
-  { id: "gd-r-08", sub: "Reasoning", q: "CAT → DBU, तो DOG → ?", opts: ["EPH", "EOJ", "FPI", "CNH"], ans: 0 },
-  { id: "gd-r-09", sub: "Reasoning", q: "भिन्न चुनें: (A) मंगल (B) शुक्र (C) चंद्रमा (D) शनि", opts: ["मंगल", "शुक्र", "चंद्रमा", "शनि"], ans: 2 },
-  { id: "gd-r-10", sub: "Reasoning", q: "2, 6, 12, 20, 30, ?", opts: ["36", "40", "42", "48"], ans: 2 },
-  { id: "gd-r-11", sub: "Reasoning", q: "भारत : नई दिल्ली :: जापान : ?", opts: ["बीजिंग", "सियोल", "टोक्यो", "बैंकॉक"], ans: 2 },
-  { id: "gd-r-12", sub: "Reasoning", q: "1, 4, 9, 16, 25, ?", opts: ["30", "35", "36", "49"], ans: 2 },
-  { id: "gd-r-13", sub: "Reasoning", q: "6 किमी उत्तर, फिर बाएँ 8 किमी; प्रारंभिक बिंदु से दूरी?", opts: ["14 किमी", "12 किमी", "10 किमी", "2 किमी"], ans: 2 },
-  { id: "gd-r-14", sub: "Reasoning", q: "भिन्न चुनें: (A) वर्ग (B) आयत (C) त्रिभुज (D) गोला", opts: ["वर्ग", "आयत", "त्रिभुज", "गोला"], ans: 3 },
-  { id: "gd-r-15", sub: "Reasoning", q: "PEN → QFO, तो MAP → ?", opts: ["NBQ", "LZO", "NCQ", "MBQ"], ans: 0 },
-  { id: "gd-r-16", sub: "Reasoning", q: "100, 90, 81, 73, 66, ?", opts: ["60", "59", "61", "58"], ans: 0 },
-  { id: "gd-r-17", sub: "Reasoning", q: "डॉक्टर : अस्पताल :: शिक्षक : ?", opts: ["बैंक", "स्कूल", "कोर्ट", "स्टेशन"], ans: 1 },
-  { id: "gd-r-18", sub: "Reasoning", q: "A=1, B=2... में BAT का योग?", opts: ["21", "22", "23", "24"], ans: 2 },
-  { id: "gd-r-19", sub: "Reasoning", q: "7, 14, 28, 56, ?", opts: ["84", "98", "112", "124"], ans: 2 },
-  { id: "gd-r-20", sub: "Reasoning", q: "भिन्न चुनें: (A) गेहूँ (B) चावल (C) मक्का (D) यूरिया", opts: ["गेहूँ", "चावल", "मक्का", "यूरिया"], ans: 3 },
 
-  // GK / CA (20)
-  { id: "gd-gk-01", sub: "GK", q: "ग्राम पंचायतों का संगठन किस अनुच्छेद में है?", opts: ["36", "40", "44", "51"], ans: 1 },
-  { id: "gd-gk-02", sub: "GK", q: "संवैधानिक उपचारों का अधिकार किस अनुच्छेद में है?", opts: ["19", "21", "32", "44"], ans: 2 },
-  { id: "gd-gk-03", sub: "GK", q: "मौलिक कर्तव्य किस संशोधन से जुड़े?", opts: ["42वाँ", "44वाँ", "52वाँ", "61वाँ"], ans: 0 },
-  { id: "gd-gk-04", sub: "GK", q: "खजुराहो के मंदिर किस राज्य में हैं?", opts: ["राजस्थान", "उत्तर प्रदेश", "मध्य प्रदेश", "गुजरात"], ans: 2 },
-  { id: "gd-gk-05", sub: "GK", q: "सांची का स्तूप किस राज्य में है?", opts: ["बिहार", "मध्य प्रदेश", "उत्तर प्रदेश", "ओडिशा"], ans: 1 },
-  { id: "gd-gk-06", sub: "GK", q: "भारत की सबसे लंबी तटरेखा किस राज्य की है?", opts: ["महाराष्ट्र", "आंध्र प्रदेश", "गुजरात", "तमिलनाडु"], ans: 2 },
-  { id: "gd-gk-07", sub: "GK", q: "अरब सागर में गिरने वाली नदी कौन-सी है?", opts: ["गोदावरी", "कृष्णा", "ताप्ती", "महानदी"], ans: 2 },
-  { id: "gd-gk-08", sub: "GK", q: "बंगाल की खाड़ी में गिरने वाली नदी कौन-सी है?", opts: ["नर्मदा", "ताप्ती", "महानदी", "साबरमती"], ans: 2 },
-  { id: "gd-gk-09", sub: "GK", q: "पानीपत का प्रथम युद्ध कब हुआ?", opts: ["1526", "1556", "1761", "1757"], ans: 0 },
-  { id: "gd-gk-10", sub: "GK", q: "असहयोग आंदोलन किस वर्ष शुरू हुआ?", opts: ["1919", "1920", "1922", "1930"], ans: 1 },
-  { id: "gd-gk-11", sub: "GK", q: "आर्य समाज की स्थापना किसने की?", opts: ["राजा राममोहन राय", "स्वामी विवेकानंद", "दयानंद सरस्वती", "ईश्वरचंद्र विद्यासागर"], ans: 2 },
-  { id: "gd-gk-12", sub: "GK", q: "विद्युत धारा का SI मात्रक क्या है?", opts: ["वोल्ट", "ओम", "एम्पीयर", "वाट"], ans: 2 },
-  { id: "gd-gk-13", sub: "GK", q: "ध्वनि की प्रबलता किससे मापी जाती है?", opts: ["हर्ट्ज़", "डेसिबल", "जूल", "पास्कल"], ans: 1 },
-  { id: "gd-gk-14", sub: "GK", q: "रक्त का थक्का जमाने में सहायक विटामिन?", opts: ["A", "C", "D", "K"], ans: 3 },
-  { id: "gd-gk-15", sub: "GK", q: "विटामिन C की कमी से कौन-सा रोग होता है?", opts: ["रतौंधी", "स्कर्वी", "बेरी-बेरी", "रिकेट्स"], ans: 1 },
-  { id: "gd-gk-16", sub: "GK", q: "भारत में चुनाव आयोग किस भाग में है?", opts: ["XII", "XV", "XVII", "XX"], ans: 1 },
-  { id: "gd-gk-17", sub: "CA", q: "'PM Vishwakarma' योजना किससे संबंधित है?", opts: ["बड़े उद्योग", "कारीगर व शिल्पकार", "आईटी", "विदेशी निवेश"], ans: 1 },
-  { id: "gd-gk-18", sub: "GK", q: "भारत का सर्वोच्च नागरिक सम्मान कौन-सा है?", opts: ["पद्म विभूषण", "पद्म भूषण", "भारत रत्न", "पद्म श्री"], ans: 2 },
-  { id: "gd-gk-19", sub: "GK", q: "'सत्यमेव जयते' कहाँ से लिया गया है?", opts: ["ऋग्वेद", "मुंडकोपनिषद", "कठोपनिषद", "मनुस्मृति"], ans: 1 },
-  { id: "gd-gk-20", sub: "GK", q: "पृथ्वी के सबसे नजदीक तारा कौन-सा है?", opts: ["प्रॉक्सिमा सेंटॉरी", "सूर्य", "सीरियस", "ध्रुव तारा"], ans: 1 },
-  { id: "gd-ca-02", sub: "CA", q: "भारत में 'राष्ट्रीय मतदाता दिवस' कब मनाया जाता है?", opts: ["15 जनवरी", "25 जनवरी", "26 जनवरी", "1 फरवरी"], ans: 1 },
-  { id: "gd-ca-03", sub: "CA", q: "'अंतरराष्ट्रीय योग दिवस' किस तिथि को मनाया जाता है?", opts: ["5 जून", "21 जून", "11 जुलाई", "2 अक्टूबर"], ans: 1 },
-  { id: "gd-ca-04", sub: "CA", q: "'आयुष्मान भारत' योजना मुख्य रूप से किससे जुड़ी है?", opts: ["स्वास्थ्य बीमा", "रेलवे", "बैंकिंग", "सड़क निर्माण"], ans: 0 },
-  { id: "gd-ca-05", sub: "CA", q: "UPI भुगतान प्रणाली का संचालन भारत में कौन करता है?", opts: ["SEBI", "NPCI", "IRDAI", "NABARD"], ans: 1 },
-  { id: "gd-ca-06", sub: "CA", q: "'विश्व पर्यावरण दिवस' कब मनाया जाता है?", opts: ["22 अप्रैल", "5 जून", "11 जुलाई", "16 सितंबर"], ans: 1 },
-
-  // Math (20)
-  { id: "gd-m-01", sub: "Math", q: "CP ₹500, SP ₹575; लाभ %?", opts: ["10%", "12%", "15%", "20%"], ans: 2 },
-  { id: "gd-m-02", sub: "Math", q: "CP ₹250, SP ₹300; लाभ %?", opts: ["15%", "18%", "20%", "25%"], ans: 2 },
-  { id: "gd-m-03", sub: "Math", q: "MP ₹800 पर 15% छूट; SP?", opts: ["₹640", "₹660", "₹680", "₹720"], ans: 2 },
-  { id: "gd-m-04", sub: "Math", q: "A:B = 4:5, A = ₹20,000; B?", opts: ["₹22,000", "₹24,000", "₹25,000", "₹26,000"], ans: 2 },
-  { id: "gd-m-05", sub: "Math", q: "A:B = 2:3, B:C = 4:5; A:C?", opts: ["8:15", "2:5", "6:15", "4:9"], ans: 0 },
-  { id: "gd-m-06", sub: "Math", q: "अनुपात 5:7, HCF = 6; LCM?", opts: ["120", "180", "210", "240"], ans: 2 },
-  { id: "gd-m-07", sub: "Math", q: "5 संख्याओं का औसत 24; योग?", opts: ["100", "110", "120", "140"], ans: 2 },
-  { id: "gd-m-08", sub: "Math", q: "8 संख्याओं का औसत 15; योग?", opts: ["105", "115", "120", "135"], ans: 2 },
-  { id: "gd-m-09", sub: "Math", q: "₹5,000 पर 8% दर से 2 वर्ष का SI?", opts: ["₹600", "₹700", "₹800", "₹900"], ans: 2 },
-  { id: "gd-m-10", sub: "Math", q: "₹4,000 पर 5% दर से 3 वर्ष का SI?", opts: ["₹500", "₹600", "₹700", "₹800"], ans: 1 },
-  { id: "gd-m-11", sub: "Math", q: "₹6,000 पर 10% दर से 2 वर्ष का SI?", opts: ["₹600", "₹900", "₹1,200", "₹1,500"], ans: 2 },
-  { id: "gd-m-12", sub: "Math", q: "₹3,000 पर 10% दर से 2 वर्ष का SI?", opts: ["₹300", "₹500", "₹600", "₹900"], ans: 2 },
-  { id: "gd-m-13", sub: "Math", q: "किसी संख्या का 35% = 140; संख्या?", opts: ["360", "380", "400", "420"], ans: 2 },
-  { id: "gd-m-14", sub: "Math", q: "72 km/h चाल = ? m/s", opts: ["15", "18", "20", "25"], ans: 2 },
-  { id: "gd-m-15", sub: "Math", q: "60 km/h से 2.5 घंटे में दूरी?", opts: ["120 km", "140 km", "150 km", "180 km"], ans: 2 },
-  { id: "gd-m-16", sub: "Math", q: "A 12 दिन, B 18 दिन; साथ में?", opts: ["6 दिन", "7.2 दिन", "8 दिन", "9 दिन"], ans: 1 },
-  { id: "gd-m-17", sub: "Math", q: "12 पुरुष 15 दिन; 10 दिन में कितने पुरुष?", opts: ["14", "16", "18", "20"], ans: 2 },
-  { id: "gd-m-18", sub: "Math", q: "वर्ग की भुजा 9 सेमी; क्षेत्रफल?", opts: ["18 cm²", "36 cm²", "72 cm²", "81 cm²"], ans: 3 },
-  { id: "gd-m-19", sub: "Math", q: "समबाहु त्रिभुज भुजा 8 सेमी; परिमाप?", opts: ["16 cm", "24 cm", "32 cm", "64 cm"], ans: 1 },
-  { id: "gd-m-20", sub: "Math", q: "√625 + √144 = ?", opts: ["35", "37", "39", "41"], ans: 1 },
-
-  // Hindi (10)
-  { id: "gd-hi-01", sub: "Hindi", q: "'अमृत' का पर्यायवाची:", opts: ["विष", "सुधा", "नीर", "अनल"], ans: 1 },
-  { id: "gd-hi-02", sub: "Hindi", q: "'सूर्य' का पर्यायवाची:", opts: ["शशि", "भानु", "वारि", "अद्रि"], ans: 1 },
-  { id: "gd-hi-03", sub: "Hindi", q: "'उदय' का विलोम:", opts: ["प्रातः", "अस्त", "सांझ", "नया"], ans: 1 },
-  { id: "gd-hi-04", sub: "Hindi", q: "'कृत्रिम' का विलोम:", opts: ["नकली", "प्राकृतिक", "कठोर", "सरल"], ans: 1 },
-  { id: "gd-hi-05", sub: "Hindi", q: "'आँखों का तारा होना' मुहावरे का अर्थ:", opts: ["दूर होना", "बहुत प्यारा होना", "धोखा देना", "गुस्सा आना"], ans: 1 },
-  { id: "gd-hi-06", sub: "Hindi", q: "'अक्ल का दुश्मन':", opts: ["चालाक", "मूर्ख", "साहसी", "आलसी"], ans: 1 },
-  { id: "gd-hi-07", sub: "Hindi", q: "शुद्ध वर्तनी:", opts: ["उज्जवल", "उज्ज्वल", "उज्वल", "उज्जवल"], ans: 1 },
-  { id: "gd-hi-08", sub: "Hindi", q: "शुद्ध वर्तनी:", opts: ["कवित्री", "कवियित्री", "कवयित्री", "कवयत्री"], ans: 2 },
-  { id: "gd-hi-09", sub: "Hindi", q: "'जो सब कुछ जानता हो':", opts: ["अल्पज्ञ", "सर्वज्ञ", "अज्ञानी", "विद्वान"], ans: 1 },
-  { id: "gd-hi-10", sub: "Hindi", q: "'जिसका कोई शत्रु न जन्मा हो':", opts: ["अजेय", "अजातशत्रु", "अनादि", "अमर"], ans: 1 },
-
-  // English (10)
-  { id: "gd-en-01", sub: "English", q: "Synonym of RAPID:", opts: ["Slow", "Fast", "Weak", "Late"], ans: 1 },
-  { id: "gd-en-02", sub: "English", q: "Antonym of ANCIENT:", opts: ["Old", "Modern", "Past", "Rare"], ans: 1 },
-  { id: "gd-en-03", sub: "English", q: "Synonym of BRAVE:", opts: ["Coward", "Bold", "Shy", "Lazy"], ans: 1 },
-  { id: "gd-en-04", sub: "English", q: "Antonym of EXPAND:", opts: ["Grow", "Contract", "Widen", "Spread"], ans: 1 },
-  { id: "gd-en-05", sub: "English", q: "One word for 'A person who writes books':", opts: ["Poet", "Author", "Editor", "Actor"], ans: 1 },
-  { id: "gd-en-06", sub: "English", q: "Idiom 'Once in a blue moon':", opts: ["Very often", "Very rarely", "Every night", "At noon"], ans: 1 },
-  { id: "gd-en-07", sub: "English", q: "Correct spelling:", opts: ["Accomodate", "Accommodate", "Acommodate", "Accommadate"], ans: 1 },
-  { id: "gd-en-08", sub: "English", q: "Fill in the blank: He ___ to school daily.", opts: ["go", "goes", "going", "gone"], ans: 1 },
-  { id: "gd-en-09", sub: "English", q: "Synonym of BRIEF:", opts: ["Long", "Short", "Deep", "Wide"], ans: 1 },
-  { id: "gd-en-10", sub: "English", q: "Antonym of VICTORY:", opts: ["Triumph", "Defeat", "Success", "Gain"], ans: 1 }
-];
+    const SSC_GD_QUESTIONS = [
+      { id: "gd-r-01", sub: "Reasoning", q: "पुस्तक : पृष्ठ :: दीवार : ?", opts: ["सीमेंट", "ईंट", "घर", "रंग"], ans: 1 },
+      { id: "gd-r-02", sub: "Reasoning", q: "4, 9, 19, 39, 79, ?", opts: ["119", "139", "159", "169"], ans: 2 },
+      { id: "gd-r-03", sub: "Reasoning", q: "ROAD → TPBF, तो PARK → ?", opts: ["RCTM", "RCTL", "QCTL", "RCRM"], ans: 0 },
+      { id: "gd-r-04", sub: "Reasoning", q: "भिन्न चुनें: (A) ताँबा (B) लोहा (C) पीतल (D) एल्युमिनियम", opts: ["ताँबा", "लोहा", "पीतल", "एल्युमिनियम"], ans: 2 },
+      { id: "gd-r-05", sub: "Reasoning", q: "3 किमी पूर्व, फिर दाएँ 4 किमी; प्रारंभिक बिंदु से न्यूनतम दूरी?", opts: ["5 किमी", "6 किमी", "7 किमी", "12 किमी"], ans: 0 },
+      { id: "gd-r-06", sub: "Reasoning", q: "घड़ी : समय :: थर्मामीटर : ?", opts: ["दूरी", "तापमान", "भार", "दाब"], ans: 1 },
+      { id: "gd-r-07", sub: "Reasoning", q: "5, 11, 23, 47, 95, ?", opts: ["189", "190", "191", "192"], ans: 2 },
+      { id: "gd-r-08", sub: "Reasoning", q: "CAT → DBU, तो DOG → ?", opts: ["EPH", "EOJ", "FPI", "CNH"], ans: 0 },
+      { id: "gd-r-09", sub: "Reasoning", q: "भिन्न चुनें: (A) मंगल (B) शुक्र (C) चंद्रमा (D) शनि", opts: ["मंगल", "शुक्र", "चंद्रमा", "शनि"], ans: 2 },
+      { id: "gd-r-10", sub: "Reasoning", q: "2, 6, 12, 20, 30, ?", opts: ["36", "40", "42", "48"], ans: 2 },
+      { id: "gd-r-11", sub: "Reasoning", q: "भारत : नई दिल्ली :: जापान : ?", opts: ["बीजिंग", "सियोल", "टोक्यो", "बैंकॉक"], ans: 2 },
+      { id: "gd-r-12", sub: "Reasoning", q: "1, 4, 9, 16, 25, ?", opts: ["30", "35", "36", "49"], ans: 2 },
+      { id: "gd-r-13", sub: "Reasoning", q: "6 किमी उत्तर, फिर बाएँ 8 किमी; प्रारंभिक बिंदु से दूरी?", opts: ["14 किमी", "12 किमी", "10 किमी", "2 किमी"], ans: 2 },
+      { id: "gd-r-14", sub: "Reasoning", q: "भिन्न चुनें: (A) वर्ग (B) आयत (C) त्रिभुज (D) गोला", opts: ["वर्ग", "आयत", "त्रिभुज", "गोला"], ans: 3 },
+      { id: "gd-r-15", sub: "Reasoning", q: "PEN → QFO, तो MAP → ?", opts: ["NBQ", "LZO", "NCQ", "MBQ"], ans: 0 },
+      { id: "gd-r-16", sub: "Reasoning", q: "100, 90, 81, 73, 66, ?", opts: ["60", "59", "61", "58"], ans: 0 },
+      { id: "gd-r-17", sub: "Reasoning", q: "डॉक्टर : अस्पताल :: शिक्षक : ?", opts: ["बैंक", "स्कूल", "कोर्ट", "स्टेशन"], ans: 1 },
+      { id: "gd-r-18", sub: "Reasoning", q: "A=1, B=2... में BAT का योग?", opts: ["21", "22", "23", "24"], ans: 2 },
+      { id: "gd-r-19", sub: "Reasoning", q: "7, 14, 28, 56, ?", opts: ["84", "98", "112", "124"], ans: 2 },
+      { id: "gd-r-20", sub: "Reasoning", q: "भिन्न चुनें: (A) गेहूँ (B) चावल (C) मक्का (D) यूरिया", opts: ["गेहूँ", "चावल", "मक्का", "यूरिया"], ans: 3 },
+      { id: "gd-gk-01", sub: "GK", q: "ग्राम पंचायतों का संगठन किस अनुच्छेद में है?", opts: ["36", "40", "44", "51"], ans: 1 },
+      { id: "gd-gk-02", sub: "GK", q: "संवैधानिक उपचारों का अधिकार किस अनुच्छेद में है?", opts: ["19", "21", "32", "44"], ans: 2 },
+      { id: "gd-gk-03", sub: "GK", q: "मौलिक कर्तव्य किस संशोधन से जुड़े?", opts: ["42वाँ", "44वाँ", "52वाँ", "61वाँ"], ans: 0 },
+      { id: "gd-gk-04", sub: "GK", q: "खजुराहो के मंदिर किस राज्य में हैं?", opts: ["राजस्थान", "उत्तर प्रदेश", "मध्य प्रदेश", "गुजरात"], ans: 2 },
+      { id: "gd-gk-05", sub: "GK", q: "सांची का स्तूप किस राज्य में है?", opts: ["बिहार", "मध्य प्रदेश", "उत्तर प्रदेश", "ओडिशा"], ans: 1 },
+      { id: "gd-gk-06", sub: "GK", q: "भारत की सबसे लंबी तटरेखा किस राज्य की है?", opts: ["महाराष्ट्र", "आंध्र प्रदेश", "गुजरात", "तमिलनाडु"], ans: 2 },
+      { id: "gd-gk-07", sub: "GK", q: "अरब सागर में गिरने वाली नदी कौन-सी है?", opts: ["गोदावरी", "कृष्णा", "ताप्ती", "महानदी"], ans: 2 },
+      { id: "gd-gk-08", sub: "GK", q: "बंगाल की खाड़ी में गिरने वाली नदी कौन-सी है?", opts: ["नर्मदा", "ताप्ती", "महानदी", "साबरमती"], ans: 2 },
+      { id: "gd-gk-09", sub: "GK", q: "पानीपत का प्रथम युद्ध कब हुआ?", opts: ["1526", "1556", "1761", "1757"], ans: 0 },
+      { id: "gd-gk-10", sub: "GK", q: "असहयोग आंदोलन किस वर्ष शुरू हुआ?", opts: ["1919", "1920", "1922", "1930"], ans: 1 },
+      { id: "gd-gk-11", sub: "GK", q: "आर्य समाज की स्थापना किसने की?", opts: ["राजा राममोहन राय", "स्वामी विवेकानंद", "दयानंद सरस्वती", "ईश्वरचंद्र विद्यासागर"], ans: 2 },
+      { id: "gd-gk-12", sub: "GK", q: "विद्युत धारा का SI मात्रक क्या है?", opts: ["वोल्ट", "ओम", "एम्पीयर", "वाट"], ans: 2 },
+      { id: "gd-gk-13", sub: "GK", q: "ध्वनि की प्रबलता किससे मापी जाती है?", opts: ["हर्ट्ज़", "डेसिबल", "जूल", "पास्कल"], ans: 1 },
+      { id: "gd-gk-14", sub: "GK", q: "रक्त का थक्का जमाने में सहायक विटामिन?", opts: ["A", "C", "D", "K"], ans: 3 },
+      { id: "gd-gk-15", sub: "GK", q: "विटामिन C की कमी से कौन-सा रोग होता है?", opts: ["रतौंधी", "स्कर्वी", "बेरी-बेरी", "रिकेट्स"], ans: 1 },
+      { id: "gd-gk-16", sub: "GK", q: "भारत में चुनाव आयोग किस भाग में है?", opts: ["XII", "XV", "XVII", "XX"], ans: 1 },
+      { id: "gd-gk-17", sub: "CA", q: "'PM Vishwakarma' योजना किससे संबंधित है?", opts: ["बड़े उद्योग", "कारीगर व शिल्पकार", "आईटी", "विदेशी निवेश"], ans: 1 },
+      { id: "gd-gk-18", sub: "GK", q: "भारत का सर्वोच्च नागरिक सम्मान कौन-सा है?", opts: ["पद्म विभूषण", "पद्म भूषण", "भारत रत्न", "पद्म श्री"], ans: 2 },
+      { id: "gd-gk-19", sub: "GK", q: "'सत्यमेव जयते' कहाँ से लिया गया है?", opts: ["ऋग्वेद", "मुंडकोपनिषद", "कठोपनिषद", "मनुस्मृति"], ans: 1 },
+      { id: "gd-gk-20", sub: "GK", q: "पृथ्वी के सबसे नजदीक तारा कौन-सा है?", opts: ["प्रॉक्सिमा सेंटॉरी", "सूर्य", "सीरियस", "ध्रुव तारा"], ans: 1 },
+      { id: "gd-ca-02", sub: "CA", q: "भारत में 'राष्ट्रीय मतदाता दिवस' कब मनाया जाता है?", opts: ["15 जनवरी", "25 जनवरी", "26 जनवरी", "1 फरवरी"], ans: 1 },
+      { id: "gd-ca-03", sub: "CA", q: "'अंतरराष्ट्रीय योग दिवस' किस तिथि को मनाया जाता है?", opts: ["5 जून", "21 जून", "11 जुलाई", "2 अक्टूबर"], ans: 1 },
+      { id: "gd-ca-04", sub: "CA", q: "'आयुष्मान भारत' योजना मुख्य रूप से किससे जुड़ी है?", opts: ["स्वास्थ्य बीमा", "रेलवे", "बैंकिंग", "सड़क निर्माण"], ans: 0 },
+      { id: "gd-ca-05", sub: "CA", q: "UPI भुगतान प्रणाली का संचालन भारत में कौन करता है?", opts: ["SEBI", "NPCI", "IRDAI", "NABARD"], ans: 1 },
+      { id: "gd-ca-06", sub: "CA", q: "'विश्व पर्यावरण दिवस' कब मनाया जाता है?", opts: ["22 अप्रैल", "5 जून", "11 जुलाई", "16 सितंबर"], ans: 1 },
+      { id: "gd-m-01", sub: "Math", q: "CP ₹500, SP ₹575; लाभ %?", opts: ["10%", "12%", "15%", "20%"], ans: 2 },
+      { id: "gd-m-02", sub: "Math", q: "CP ₹250, SP ₹300; लाभ %?", opts: ["15%", "18%", "20%", "25%"], ans: 2 },
+      { id: "gd-m-03", sub: "Math", q: "MP ₹800 पर 15% छूट; SP?", opts: ["₹640", "₹660", "₹680", "₹720"], ans: 2 },
+      { id: "gd-m-04", sub: "Math", q: "A:B = 4:5, A = ₹20,000; B?", opts: ["₹22,000", "₹24,000", "₹25,000", "₹26,000"], ans: 2 },
+      { id: "gd-m-05", sub: "Math", q: "A:B = 2:3, B:C = 4:5; A:C?", opts: ["8:15", "2:5", "6:15", "4:9"], ans: 0 },
+      { id: "gd-m-06", sub: "Math", q: "अनुपात 5:7, HCF = 6; LCM?", opts: ["120", "180", "210", "240"], ans: 2 },
+      { id: "gd-m-07", sub: "Math", q: "5 संख्याओं का औसत 24; योग?", opts: ["100", "110", "120", "140"], ans: 2 },
+      { id: "gd-m-08", sub: "Math", q: "8 संख्याओं का औसत 15; योग?", opts: ["105", "115", "120", "135"], ans: 2 },
+      { id: "gd-m-09", sub: "Math", q: "₹5,000 पर 8% दर से 2 वर्ष का SI?", opts: ["₹600", "₹700", "₹800", "₹900"], ans: 2 },
+      { id: "gd-m-10", sub: "Math", q: "₹4,000 पर 5% दर से 3 वर्ष का SI?", opts: ["₹500", "₹600", "₹700", "₹800"], ans: 1 },
+      { id: "gd-m-11", sub: "Math", q: "₹6,000 पर 10% दर से 2 वर्ष का SI?", opts: ["₹600", "₹900", "₹1,200", "₹1,500"], ans: 2 },
+      { id: "gd-m-12", sub: "Math", q: "₹3,000 पर 10% दर से 2 वर्ष का SI?", opts: ["₹300", "₹500", "₹600", "₹900"], ans: 2 },
+      { id: "gd-m-13", sub: "Math", q: "किसी संख्या का 35% = 140; संख्या?", opts: ["360", "380", "400", "420"], ans: 2 },
+      { id: "gd-m-14", sub: "Math", q: "72 km/h चाल = ? m/s", opts: ["15", "18", "20", "25"], ans: 2 },
+      { id: "gd-m-15", sub: "Math", q: "60 km/h से 2.5 घंटे में दूरी?", opts: ["120 km", "140 km", "150 km", "180 km"], ans: 2 },
+      { id: "gd-m-16", sub: "Math", q: "A 12 दिन, B 18 दिन; साथ में?", opts: ["6 दिन", "7.2 दिन", "8 दिन", "9 दिन"], ans: 1 },
+      { id: "gd-m-17", sub: "Math", q: "12 पुरुष 15 दिन; 10 दिन में कितने पुरुष?", opts: ["14", "16", "18", "20"], ans: 2 },
+      { id: "gd-m-18", sub: "Math", q: "वर्ग की भुजा 9 सेमी; क्षेत्रफल?", opts: ["18 cm²", "36 cm²", "72 cm²", "81 cm²"], ans: 3 },
+      { id: "gd-m-19", sub: "Math", q: "समबाहु त्रिभुज भुजा 8 सेमी; परिमाप?", opts: ["16 cm", "24 cm", "32 cm", "64 cm"], ans: 1 },
+      { id: "gd-m-20", sub: "Math", q: "√625 + √144 = ?", opts: ["35", "37", "39", "41"], ans: 1 },
+      { id: "gd-hi-01", sub: "Hindi", q: "'अमृत' का पर्यायवाची:", opts: ["विष", "सुधा", "नीर", "अनल"], ans: 1 },
+      { id: "gd-hi-02", sub: "Hindi", q: "'सूर्य' का पर्यायवाची:", opts: ["शशि", "भानु", "वारि", "अद्रि"], ans: 1 },
+      { id: "gd-hi-03", sub: "Hindi", q: "'उदय' का विलोम:", opts: ["प्रातः", "अस्त", "सांझ", "नया"], ans: 1 },
+      { id: "gd-hi-04", sub: "Hindi", q: "'कृत्रिम' का विलोम:", opts: ["नकली", "प्राकृतिक", "कठोर", "सरल"], ans: 1 },
+      { id: "gd-hi-05", sub: "Hindi", q: "'आँखों का तारा होना' मुहावरे का अर्थ:", opts: ["दूर होना", "बहुत प्यारा होना", "धोखा देना", "गुस्सा आना"], ans: 1 },
+      { id: "gd-hi-06", sub: "Hindi", q: "'अक्ल का दुश्मन':", opts: ["चालाक", "मूर्ख", "साहसी", "आलसी"], ans: 1 },
+      { id: "gd-hi-07", sub: "Hindi", q: "शुद्ध वर्तनी:", opts: ["उज्जवल", "उज्ज्वल", "उज्वल", "उज्जवल"], ans: 1 },
+      { id: "gd-hi-08", sub: "Hindi", q: "शुद्ध वर्तनी:", opts: ["कवित्री", "कवियित्री", "कवयित्री", "कवयत्री"], ans: 2 },
+      { id: "gd-hi-09", sub: "Hindi", q: "'जो सब कुछ जानता हो':", opts: ["अल्पज्ञ", "सर्वज्ञ", "अज्ञानी", "विद्वान"], ans: 1 },
+      { id: "gd-hi-10", sub: "Hindi", q: "'जिसका कोई शत्रु न जन्मा हो':", opts: ["अजेय", "अजातशत्रु", "अनादि", "अमर"], ans: 1 },
+      { id: "gd-en-01", sub: "English", q: "Synonym of RAPID:", opts: ["Slow", "Fast", "Weak", "Late"], ans: 1 },
+      { id: "gd-en-02", sub: "English", q: "Antonym of ANCIENT:", opts: ["Old", "Modern", "Past", "Rare"], ans: 1 },
+      { id: "gd-en-03", sub: "English", q: "Synonym of BRAVE:", opts: ["Coward", "Bold", "Shy", "Lazy"], ans: 1 },
+      { id: "gd-en-04", sub: "English", q: "Antonym of EXPAND:", opts: ["Grow", "Contract", "Widen", "Spread"], ans: 1 },
+      { id: "gd-en-05", sub: "English", q: "One word for 'A person who writes books':", opts: ["Poet", "Author", "Editor", "Actor"], ans: 1 },
+      { id: "gd-en-06", sub: "English", q: "Idiom 'Once in a blue moon':", opts: ["Very often", "Very rarely", "Every night", "At noon"], ans: 1 },
+      { id: "gd-en-07", sub: "English", q: "Correct spelling:", opts: ["Accomodate", "Accommodate", "Acommodate", "Accommadate"], ans: 1 },
+      { id: "gd-en-08", sub: "English", q: "Fill in the blank: He ___ to school daily.", opts: ["go", "goes", "going", "gone"], ans: 1 },
+      { id: "gd-en-09", sub: "English", q: "Synonym of BRIEF:", opts: ["Long", "Short", "Deep", "Wide"], ans: 1 },
+      { id: "gd-en-10", sub: "English", q: "Antonym of VICTORY:", opts: ["Triumph", "Defeat", "Success", "Gain"], ans: 1 }
+    ];
 
     const COMMON_SUB_BANK = {
       Math: [
@@ -395,7 +381,7 @@ const SSC_GD_QUESTIONS = [
       const list = [];
       const subs = ["Math", "Reasoning", "GK", "Science", "CA", "Hindi", "English"];
 
-      unique.forEach((u, idx) => {
+      unique.forEach((u) => {
         list.push({ exam: examName, sub: u.sub, q: `${examName} Set: ${u.q}`, opts: [...u.opts], ans: u.ans, exp: u.exp });
       });
 
@@ -416,27 +402,27 @@ const SSC_GD_QUESTIONS = [
       }
       return list;
     }
-function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
-  const seen = new Set();
-  const unique = [];
 
-  for (const item of pool) {
-    const key = item?.id || (item?.q || "").trim().toLowerCase();
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    unique.push({
-      exam: "SSC GD",
-      sub: item.sub || "GK",
-      q: item.q,
-      opts: Array.isArray(item.opts) ? item.opts : [],
-      ans: item.ans,
-      exp: item.exp || "सही उत्तर: " + (Array.isArray(item.opts) ? item.opts[item.ans] : "") + "।"
+    function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
+      const seen = new Set();
+      const unique = [];
 
-    });
-  }
+      for (const item of pool) {
+        const key = item?.id || (item?.q || "").trim().toLowerCase();
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        unique.push({
+          exam: "SSC GD",
+          sub: item.sub || "GK",
+          q: item.q,
+          opts: Array.isArray(item.opts) ? item.opts : [],
+          ans: item.ans,
+          exp: item.exp || "सही उत्तर: " + (Array.isArray(item.opts) ? item.opts[item.ans] : "") + "।"
+        });
+      }
 
-  return unique.slice(0, 80);
-}
+      return unique.slice(0, 80);
+    }
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -448,27 +434,26 @@ function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
     }
 
     function prepareQuestions(examName, shouldShuffle) {
-  const rawBank = (examName === "SSC GD")
-    ? getVerifiedSscGdSet(SSC_GD_QUESTIONS)
-    : buildUnique200Bank(examName);
+      const rawBank = (examName === "SSC GD")
+        ? getVerifiedSscGdSet(SSC_GD_QUESTIONS)
+        : buildUnique200Bank(examName);
 
-  const bank = rawBank.map((item, origIdx) => {
-    if (!shouldShuffle) {
-      return { ...item, origIdx, shuffledOpts: [...item.opts], shuffledAns: item.ans };
+      const bank = rawBank.map((item, origIdx) => {
+        if (!shouldShuffle) {
+          return { ...item, origIdx, shuffledOpts: [...item.opts], shuffledAns: item.ans };
+        }
+        const pairs = item.opts.map((text, i) => ({ text, isCorrect: i === item.ans }));
+        const mixed = shuffleArray(pairs);
+        return {
+          ...item,
+          origIdx,
+          shuffledOpts: mixed.map(p => p.text),
+          shuffledAns: mixed.findIndex(p => p.isCorrect)
+        };
+      });
+
+      return shouldShuffle ? shuffleArray(bank) : bank;
     }
-    const pairs = item.opts.map((text, i) => ({ text, isCorrect: i === item.ans }));
-    const mixed = shuffleArray(pairs);
-    return {
-      ...item,
-      origIdx,
-      shuffledOpts: mixed.map(p => p.text),
-      shuffledAns: mixed.findIndex(p => p.isCorrect)
-    };
-  });
-
-  return shouldShuffle ? shuffleArray(bank) : bank;
-}
-
 
     let currentUser = null;
     let activeGroup = "All";
@@ -525,8 +510,8 @@ function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
       document.getElementById("user-badge").textContent = `${currentUser.name} • ${currentUser.exam}`;
       document.getElementById("brand-title").textContent = "ExamSet Pro — Home";
       renderGroups();
-      renderHomeCards();renderStudentDashboard();
-
+      renderHomeCards();
+      renderStudentDashboard();
     }
 
     function renderGroups() {
@@ -549,49 +534,48 @@ function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
           <div>
             <span class="pill">${cfg.group} • ${cfg.focus}</span>
             <div class="exam-title">${cfg.name} Mock</div>
-      <div class="exam-meta">प्रश्न: <b>${cfg.name === "SSC GD" ? 80 : QUESTIONS_PER_EXAM}</b> • समय: <b>${cfg.mins}</b> min • Neg: <b>-${Number(cfg.neg).toFixed(2)}</b></div>
-   
+            <div class="exam-meta">प्रश्न: <b>${cfg.name === "SSC GD" ? 80 : QUESTIONS_PER_EXAM}</b> • समय: <b>${cfg.mins}</b> min • Neg: <b>-${Number(cfg.neg).toFixed(2)}</b></div>
           </div>
           <button class="start-btn" onclick="startExam('${cfg.name}')">${cfg.name === "SSC GD" ? 80 : QUESTIONS_PER_EXAM}Q Mock शुरू करें</button>
-
         </div>
       `).join("");
     }
-function renderStudentDashboard() {
-  const list = typeof loadHistory === "function" ? loadHistory() : [];
-  const totalEl = document.getElementById("dash-total");
-  const accEl = document.getElementById("dash-acc");
-  const lastEl = document.getElementById("dash-last");
-  const subEl = document.getElementById("dash-subtitle");
-  const repeatBtn = document.getElementById("dash-repeat-btn");
-  if (!totalEl || !accEl || !lastEl) return;
 
-  if (!list.length) {
-    totalEl.textContent = "0";
-    accEl.textContent = "0%";
-    lastEl.textContent = "—";
-    if (subEl) subEl.textContent = "पहला मॉक टेस्ट दें, यहाँ आपकी प्रोग्रेस दिखेगी।";
-    if (repeatBtn) repeatBtn.style.display = "none";
-    return;
-  }
+    function renderStudentDashboard() {
+      const list = typeof loadHistory === "function" ? loadHistory() : [];
+      const totalEl = document.getElementById("dash-total");
+      const accEl = document.getElementById("dash-acc");
+      const lastEl = document.getElementById("dash-last");
+      const subEl = document.getElementById("dash-subtitle");
+      const repeatBtn = document.getElementById("dash-repeat-btn");
+      if (!totalEl || !accEl || !lastEl) return;
 
-  const accNums = list
-    .map(i => parseFloat(String(i.accuracy || "0").replace("%", "")))
-    .filter(n => !Number.isNaN(n));
-  const avgAcc = accNums.length
-    ? (accNums.reduce((a, b) => a + b, 0) / accNums.length).toFixed(1)
-    : "0.0";
-  const latest = list[0];
+      if (!list.length) {
+        totalEl.textContent = "0";
+        accEl.textContent = "0%";
+        lastEl.textContent = "—";
+        if (subEl) subEl.textContent = "पहला मॉक टेस्ट दें, यहाँ आपकी प्रोग्रेस दिखेगी।";
+        if (repeatBtn) repeatBtn.style.display = "none";
+        return;
+      }
 
-  totalEl.textContent = String(list.length);
-  accEl.textContent = `${avgAcc}%`;
-  lastEl.textContent = latest.score || "—";
-  if (subEl) subEl.textContent = `आखिरी: ${latest.exam || "Mock"} (${latest.date || ""})`;
-  if (repeatBtn && latest.exam) {
-    repeatBtn.style.display = "inline-block";
-    repeatBtn.onclick = () => startExam(latest.exam);
-  }
-}
+      const accNums = list
+        .map(i => parseFloat(String(i.accuracy || "0").replace("%", "")))
+        .filter(n => !Number.isNaN(n));
+      const avgAcc = accNums.length
+        ? (accNums.reduce((a, b) => a + b, 0) / accNums.length).toFixed(1)
+        : "0.0";
+      const latest = list[0];
+
+      totalEl.textContent = String(list.length);
+      accEl.textContent = `${avgAcc}%`;
+      lastEl.textContent = latest.score || "—";
+      if (subEl) subEl.textContent = `आखिरी: ${latest.exam || "Mock"} (${latest.date || ""})`;
+      if (repeatBtn && latest.exam) {
+        repeatBtn.style.display = "inline-block";
+        repeatBtn.onclick = () => startExam(latest.exam);
+      }
+    }
 
     function copyShareLink() {
       navigator.clipboard?.writeText(SHARE_URL).catch(() => {});
@@ -641,6 +625,18 @@ function renderStudentDashboard() {
     }
 
     function getNegPenalty() { return parseFloat(document.getElementById("neg-select").value) || 0; }
+
+    function confirmAndSubmit() {
+      if (submitted) return submitExam(true);
+      const targetIndices = filteredIndices.length ? filteredIndices : questions.map((_, i) => i);
+      const answeredCount = targetIndices.filter(i => answers[i] !== null).length;
+      const reviewCount = targetIndices.filter(i => reviewMarks[i]).length;
+      const leftCount = targetIndices.length - answeredCount;
+      const ok = window.confirm(
+        `क्या आप टेस्ट सबमिट करना चाहते हैं?\n\nहल किए: ${answeredCount} / ${targetIndices.length}\nबाक़ी: ${leftCount}\nरिव्यू मार्क: ${reviewCount}`
+      );
+      if (ok) submitExam(false);
+    }
 
     function toggleShuffle() {
       if (submitted) return;
@@ -697,9 +693,7 @@ function renderStudentDashboard() {
     }
 
     function loadHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch { return []; } }
-  function saveHistoryEntry(entry) { const list = loadHistory(); list.unshift(entry); localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 15))); renderStudentDashboard(); }
-
- }
+    function saveHistoryEntry(entry) { const list = loadHistory(); list.unshift(entry); localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 15))); renderStudentDashboard(); }
     function clearHistory() { localStorage.removeItem(HISTORY_KEY); submitExam(true); }
 
     function submitExam(isRecalcOnly = false) {
@@ -708,26 +702,46 @@ function renderStudentDashboard() {
       const penalty = getNegPenalty();
       const targetIndices = filteredIndices.length ? filteredIndices : questions.map((_, i) => i);
       let correct = 0, wrong = 0, skipped = 0;
+      const subStats = {};
+
+      for (let idx = 0; idx < targetIndices.length; idx++) {
+        const i = targetIndices[idx];
+        const item = questions[i];
+        const sub = item.sub || "Other";
+        if (!subStats[sub]) subStats[sub] = { total: 0, correct: 0, wrong: 0, skipped: 0, net: 0 };
+        subStats[sub].total++;
+
+        const userAns = answers[i];
+        if (userAns === null) {
+          skipped++;
+          subStats[sub].skipped++;
+        } else if (userAns === item.shuffledAns) {
+          correct++;
+          subStats[sub].correct++;
+          subStats[sub].net += MARK_CORRECT;
+        } else {
+          wrong++;
+          subStats[sub].wrong++;
+          subStats[sub].net -= penalty;
+        }
+      }
 
       const rows = targetIndices.slice(0, 30).map((i, idx) => {
         const item = questions[i];
         const userAns = answers[i];
         let status = "छोड़ा गया (0)";
-        if (userAns === null) skipped++;
-        else if (userAns === item.shuffledAns) { correct++; status = `सही (+${MARK_CORRECT})`; }
-        else { wrong++; status = `गलत (-${penalty.toFixed(2)})`; }
+        if (userAns === null) status = "छोड़ा गया (0)";
+        else if (userAns === item.shuffledAns) status = `सही (+${MARK_CORRECT})`;
+        else status = `गलत (-${penalty.toFixed(2)})`;
         const expText = item.exp || "इस प्रश्न की व्याख्या अभी उपलब्ध नहीं है।";
-return `<div class="review-item"><b>Q${idx + 1} (${item.sub}):</b> ${item.q}<br/>आपका: <b>${userAns === null ? "—" : item.shuffledOpts[userAns]}</b> | सही: <b>${item.shuffledOpts[item.shuffledAns]}</b> (${status})<div style="margin-top:6px; padding:7px 10px; background:rgba(56,189,248,0.12); border-left:3px solid #38bdf8; border-radius:4px; color:#e2e8f0; font-size:13px;"><b>व्याख्या:</b> ${expText}</div></div>`;
-
+        return `<div class="review-item"><b>Q${idx + 1} (${item.sub}):</b> ${item.q}<br/>आपका: <b>${userAns === null ? "—" : item.shuffledOpts[userAns]}</b> | सही: <b>${item.shuffledOpts[item.shuffledAns]}</b> (${status})<div style="margin-top:6px; padding:7px 10px; background:rgba(56,189,248,0.12); border-left:3px solid #38bdf8; border-radius:4px; color:#e2e8f0; font-size:13px;"><b>व्याख्या:</b> ${expText}</div></div>`;
       }).join("");
 
-      for (let k = 30; k < targetIndices.length; k++) {
-        const i = targetIndices[k];
-        const userAns = answers[i];
-        if (userAns === null) skipped++;
-        else if (userAns === questions[i].shuffledAns) correct++;
-        else wrong++;
-      }
+      const subjectRows = Object.entries(subStats).map(([sub, st]) => {
+        const attempted = st.correct + st.wrong;
+        const acc = attempted ? ((st.correct / attempted) * 100).toFixed(1) + "%" : "—";
+        return `<tr><td><b>${sub}</b></td><td>${st.total}</td><td style="color:#22c55e;">${st.correct}</td><td style="color:#ef4444;">${st.wrong}</td><td>${st.skipped}</td><td><b>${Number(st.net).toFixed(2)}</b></td><td>${acc}</td></tr>`;
+      }).join("");
 
       const netScore = Number(((correct * MARK_CORRECT) - (wrong * penalty)).toFixed(2));
       const accuracy = (correct + wrong) ? ((correct / (correct + wrong)) * 100).toFixed(1) : "0.0";
@@ -758,6 +772,8 @@ return `<div class="review-item"><b>Q${idx + 1} (${item.sub}):</b> ${item.q}<br/
           <button class="btn btn-sec" onclick="goHome()">Home पर जाएं</button>
           <button class="btn btn-sec" onclick="clearHistory()">हिस्ट्री साफ़ करें</button>
         </div>
+        <h3 style="margin-top:18px;">विषय-वार स्कोर (Subject-wise Breakdown)</h3>
+        <table class="history-table"><thead><tr><th>विषय</th><th>कुल</th><th>सही</th><th>ग़लत</th><th>छोड़े</th><th>Net</th><th>Accuracy</th></tr></thead><tbody>${subjectRows}</tbody></table>
         <h3 style="margin-top:18px;">Score History</h3>
         <table class="history-table"><thead><tr><th>समय</th><th>यूज़र</th><th>एग्जाम</th><th>विषय</th><th>स्कोर</th><th>Accuracy</th></tr></thead><tbody>${historyRows}</tbody></table>
         <h3 style="margin-top:18px;">Answer Key (पहले 30 प्रश्न)</h3>
