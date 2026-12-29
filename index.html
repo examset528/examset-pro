@@ -533,9 +533,10 @@ function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
           <div>
             <span class="pill">${cfg.group} • ${cfg.focus}</span>
             <div class="exam-title">${cfg.name} Mock</div>
-            <div class="exam-meta">प्रश्न: <b>${QUESTIONS_PER_EXAM}</b> • समय: <b>${cfg.mins} min</b> • Neg: <b>-${Number(cfg.neg).toFixed(2)}</b></div>
+      <div class="exam-meta">प्रश्न: <b>${cfg.name === "SSC GD" ? 80 : QUESTIONS_PER_EXAM}</b> • समय: <b>${cfg.mins}</b> min • Neg: <b>-${Number(cfg.neg).toFixed(2)}</b></div>
+   
           </div>
-          <button class="start-btn" onclick="startExam('${cfg.name}')">200Q Mock शुरू करें</button>
+          <button class="start-btn" onclick="startExam('${cfg.name}')">80Q Mock शुरू करें</button>
         </div>
       `).join("");
     }
