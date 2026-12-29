@@ -147,6 +147,20 @@
       <input class="search-input" id="exam-search" placeholder="एग्जाम खोजें (SSC, CGL, Railway, JSSC, BPSC, Police)..." oninput="renderHomeCards()" />
       <button class="small-btn" id="copy-btn" onclick="copyShareLink()">लिंक कॉपी करें</button>
     </div>
+<div id="student-dashboard" style="margin:14px 0; padding:14px; border-radius:12px; background:rgba(15,23,42,0.75); border:1px solid rgba(148,163,184,0.25);">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+    <div>
+      <div style="font-size:15px; font-weight:700; color:#f8fafc;">Student Dashboard</div>
+      <div id="dash-subtitle" style="font-size:12px; color:#94a3b8;">आपकी हाल की प्रैक्टिस समरी</div>
+    </div>
+    <button id="dash-repeat-btn" class="btn btn-pri" style="display:none; padding:6px 12px; font-size:13px;">आखिरी टेस्ट दोहराएं</button>
+  </div>
+  <div class="stats-grid" style="margin-top:0;">
+    <div class="stat-card"><div class="stat-label">Total Tests</div><div id="dash-total" class="stat-val">0</div></div>
+    <div class="stat-card"><div class="stat-label">Avg Accuracy</div><div id="dash-acc" class="stat-val">0%</div></div>
+    <div class="stat-card"><div class="stat-label">Last Score</div><div id="dash-last" class="stat-val">—</div></div>
+  </div>
+</div>
 
     <section class="exam-grid" id="exam-cards"></section>
   </main>
@@ -511,7 +525,8 @@ function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
       document.getElementById("user-badge").textContent = `${currentUser.name} • ${currentUser.exam}`;
       document.getElementById("brand-title").textContent = "ExamSet Pro — Home";
       renderGroups();
-      renderHomeCards();
+      renderHomeCards();renderStudentDashboard();
+
     }
 
     function renderGroups() {
@@ -542,6 +557,41 @@ function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
         </div>
       `).join("");
     }
+function renderStudentDashboard() {
+  const list = typeof loadHistory === "function" ? loadHistory() : [];
+  const totalEl = document.getElementById("dash-total");
+  const accEl = document.getElementById("dash-acc");
+  const lastEl = document.getElementById("dash-last");
+  const subEl = document.getElementById("dash-subtitle");
+  const repeatBtn = document.getElementById("dash-repeat-btn");
+  if (!totalEl || !accEl || !lastEl) return;
+
+  if (!list.length) {
+    totalEl.textContent = "0";
+    accEl.textContent = "0%";
+    lastEl.textContent = "—";
+    if (subEl) subEl.textContent = "पहला मॉक टेस्ट दें, यहाँ आपकी प्रोग्रेस दिखेगी।";
+    if (repeatBtn) repeatBtn.style.display = "none";
+    return;
+  }
+
+  const accNums = list
+    .map(i => parseFloat(String(i.accuracy || "0").replace("%", "")))
+    .filter(n => !Number.isNaN(n));
+  const avgAcc = accNums.length
+    ? (accNums.reduce((a, b) => a + b, 0) / accNums.length).toFixed(1)
+    : "0.0";
+  const latest = list[0];
+
+  totalEl.textContent = String(list.length);
+  accEl.textContent = `${avgAcc}%`;
+  lastEl.textContent = latest.score || "—";
+  if (subEl) subEl.textContent = `आखिरी: ${latest.exam || "Mock"} (${latest.date || ""})`;
+  if (repeatBtn && latest.exam) {
+    repeatBtn.style.display = "inline-block";
+    repeatBtn.onclick = () => startExam(latest.exam);
+  }
+}
 
     function copyShareLink() {
       navigator.clipboard?.writeText(SHARE_URL).catch(() => {});
@@ -647,7 +697,9 @@ function getVerifiedSscGdSet(pool = SSC_GD_QUESTIONS) {
     }
 
     function loadHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch { return []; } }
-    function saveHistoryEntry(entry) { const list = loadHistory(); list.unshift(entry); localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 15))); }
+  function saveHistoryEntry(entry) { const list = loadHistory(); list.unshift(entry); localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 15))); renderStudentDashboard(); }
+
+ }
     function clearHistory() { localStorage.removeItem(HISTORY_KEY); submitExam(true); }
 
     function submitExam(isRecalcOnly = false) {
