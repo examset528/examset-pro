@@ -321,39 +321,173 @@
     ];
 
     const EXAM_SYLLABUS = {
+      "SSC": {
+        Reasoning: ["Analogy", "Coding-Decoding", "Series", "Syllogism", "Venn Diagram"],
+        Math: ["Percentage", "Ratio", "Profit & Loss", "SI & CI", "Algebra", "Geometry"],
+        English: ["Synonyms/Antonyms", "Grammar", "Cloze Test", "Active/Passive", "Idioms"],
+        GK: ["History", "Polity", "Geography", "Economy"],
+        CA: ["राष्ट्रीय घटनाएँ", "योजनाएँ व पुरस्कार", "खेल व रिपोर्ट्स"]
+      },
+      "SSC CGL": {
+        Reasoning: ["Analogy", "Number Series", "Coding-Decoding", "Syllogism", "Matrix"],
+        Math: ["Percentage", "Ratio", "Algebra", "Trigonometry", "Geometry", "Mensuration"],
+        English: ["Reading Comprehension", "Cloze Test", "Para Jumbles", "Error Spotting"],
+        GK: ["Modern History", "Polity", "Geography", "Economy", "Static GK"],
+        CA: ["राष्ट्रीय व अंतरराष्ट्रीय अपडेट", "बजट व सूचकांक"]
+      },
+      "SSC CHSL": {
+        Reasoning: ["Analogy", "Classification", "Series", "Direction", "Mirror/Paper Folding"],
+        Math: ["Percentage", "Profit & Loss", "SI/CI", "Algebra", "Geometry", "Trigonometry"],
+        English: ["Vocabulary", "Grammar", "Voice/Narration", "Cloze Test"],
+        GK: ["History", "Polity", "Geography", "General Science"],
+        CA: ["महत्वपूर्ण नियुक्तियाँ", "योजनाएँ व पुरस्कार"]
+      },
+      "SSC MTS": {
+        Reasoning: ["Series", "Coding-Decoding", "Syllogism", "Blood Relation", "Non-Verbal"],
+        Math: ["Number System", "Percentage", "Ratio", "Time & Work", "Mensuration"],
+        GK: ["History", "Geography", "Polity", "Art & Culture"],
+        English: ["Synonyms/Antonyms", "Fill in the Blanks", "Idioms", "Spelling"],
+        CA: ["राष्ट्रीय व खेल अपडेट"]
+      },
       "SSC GD": {
-        Reasoning: ["Analogy", "Series", "Coding-Decoding", "Direction"],
+        Reasoning: ["Analogy", "Series", "Coding-Decoding", "Direction", "Classification"],
         GK: ["Polity", "History", "Geography", "Economy"],
         Math: ["Percentage", "Ratio", "Profit & Loss", "SI & CI", "Time & Work"],
-        Hindi: ["पर्यायवाची", "विलोम", "मुहावरे", "वर्तनी"],
-        English: ["Synonyms/Antonyms", "Idioms", "Spelling"],
+        Hindi: ["पर्यायवाची", "विलोम", "मुहावरे", "वर्तनी", "वाक्यांश के लिए एक शब्द"],
+        English: ["Synonyms/Antonyms", "Idioms", "Spelling", "Fillers"],
         CA: ["राष्ट्रीय व पुरस्कार", "योजनाएँ"]
       },
       "RRB NTPC": {
-        Math: ["Number System", "Percentage", "SI/CI", "Mensuration"],
-        Reasoning: ["Syllogism", "Venn Diagram", "Series", "Puzzle"],
+        Math: ["Number System", "Percentage", "SI/CI", "Time & Work", "Mensuration"],
+        Reasoning: ["Syllogism", "Venn Diagram", "Series", "Puzzle", "Statement-Conclusion"],
         Science: ["Physics", "Chemistry", "Biology"],
-        GK: ["Indian History", "Polity", "Geography"],
-        CA: ["Appointments", "Reports", "Sports"]
+        GK: ["Indian History", "Polity", "Geography", "Economy"],
+        CA: ["Appointments", "Reports", "Sports", "Awards"]
+      },
+      "RRB Group D": {
+        Science: ["Physics", "Chemistry", "Biology (NCERT Class 10 स्तर)"],
+        Reasoning: ["Series", "Coding-Decoding", "Syllogism", "Venn Diagram", "Data Sufficiency"],
+        Math: ["Number System", "BODMAS", "Percentage", "Ratio", "Mensuration"],
+        GK: ["Static GK", "History", "Polity", "Geography"],
+        CA: ["राष्ट्रीय व रेलवे अपडेट"]
+      },
+      "RPF": {
+        Math: ["Number System", "Percentage", "Profit & Loss", "SI/CI", "Time & Distance"],
+        Reasoning: ["Analogy", "Series", "Coding-Decoding", "Direction", "Seating"],
+        GK: ["Polity", "History", "Geography", "Economy"],
+        Science: ["Physics", "Chemistry", "Biology"],
+        CA: ["राष्ट्रीय घटनाएँ व पुरस्कार"]
+      },
+      "RRB ALP / Tech": {
+        Math: ["Number System", "BODMAS", "Ratio", "Time & Work", "Mensuration", "Trigonometry"],
+        Reasoning: ["Series", "Coding-Decoding", "Syllogism", "Venn Diagram"],
+        Science: ["Physics", "Chemistry", "Biology", "Basic Engineering"],
+        GK: ["Polity", "History", "Geography"],
+        CA: ["विज्ञान, तकनीक व राष्ट्रीय अपडेट"]
       },
       "JSSC": {
-        GK: ["Jharkhand History", "Jharkhand Geography", "Polity", "Economy"],
+        GK: ["Jharkhand History", "Jharkhand Geography", "Polity", "Economy", "Culture"],
         Science: ["General Science"],
-        Math: ["Arithmetic"],
+        Math: ["Arithmetic", "Mensuration"],
         Reasoning: ["Verbal & Non-Verbal"],
         CA: ["Jharkhand & National CA"]
       },
+      "JPSC": {
+        GK: ["Jharkhand Special (PT II)", "Indian History", "Polity", "Geography", "Economy"],
+        CA: ["राष्ट्रीय, अंतरराष्ट्रीय व झारखंड CA"],
+        Science: ["General Science & Environment"]
+      },
       "BPSC": {
-        GK: ["Bihar Special", "Modern History", "Polity", "Geography"],
-        Science: ["Physics", "Chemistry", "Biology"],
+        GK: ["Bihar Special", "Modern History", "Polity", "Geography", "Economy"],
         CA: ["National & Bihar CA"],
+        Science: ["Physics", "Chemistry", "Biology"],
         Math: ["Basic Aptitude"]
       },
+      "BSSC": {
+        Reasoning: ["Verbal & Non-Verbal", "Series", "Coding", "Puzzle"],
+        GK: ["Bihar Special", "History", "Polity", "Geography"],
+        Science: ["Physics", "Chemistry", "Biology"],
+        Math: ["Arithmetic", "LCM/HCF", "Percentage"],
+        CA: ["राष्ट्रीय व बिहार अपडेट"]
+      },
+      "UPSSSC": {
+        GK: ["UP Special", "History", "Polity", "Geography", "Economy"],
+        Math: ["Percentage", "Graph/Table Interpretation", "Average"],
+        Reasoning: ["Ranking", "Coding-Decoding", "Cause & Effect"],
+        Hindi: ["संधि", "विलोम", "पर्यायवाची", "मुहावरे", "गद्यांश"],
+        English: ["Grammar", "Passage"],
+        CA: ["राष्ट्रीय व UP CA"]
+      },
+      "Police": {
+        Reasoning: ["Series", "Coding-Decoding", "Direction", "Blood Relation", "Decision Making"],
+        GK: ["Polity", "Constitution", "History", "Geography", "General Awareness"],
+        Math: ["Percentage", "Ratio", "Profit & Loss", "SI/CI", "Mensuration"],
+        Hindi: ["व्याकरण", "मुहावरे", "पर्यायवाची", "अशुद्धि शोधन"],
+        CA: ["राष्ट्रीय व राज्य सुरक्षा अपडेट"]
+      },
+      "NDA": {
+        English: ["Grammar", "Comprehension", "Vocabulary", "Sentence Improvement"],
+        Science: ["Physics", "Chemistry", "General Science"],
+        GK: ["History", "Freedom Movement", "Geography", "Polity"],
+        CA: ["Defence, World & National CA"]
+      },
+      "CDS": {
+        English: ["Comprehension", "Spotting Errors", "Synonyms/Antonyms", "Ordering of Sentences"],
+        GK: ["History", "Geography", "Polity", "Economy"],
+        Math: ["Arithmetic", "Algebra", "Geometry", "Trigonometry", "Mensuration"],
+        Science: ["Physics", "Chemistry", "Biology"],
+        CA: ["Defence & Current Affairs"]
+      },
+      "Agniveer": {
+        GK: ["History", "Geography", "Polity", "Awards"],
+        Science: ["Physics", "Chemistry", "Biology", "Everyday Science"],
+        Math: ["Number System", "Percentage", "Ratio", "Time & Work", "Mensuration"],
+        Reasoning: ["Series", "Coding-Decoding", "Direction"],
+        CA: ["राष्ट्रीय व रक्षा अपडेट"]
+      },
       "Bank": {
-        English: ["Reading Comprehension", "Cloze Test", "Error Spotting"],
-        Math: ["Simplification", "DI", "Arithmetic"],
-        Reasoning: ["Puzzles", "Seating Arrangement", "Syllogism"]
+        Math: ["Simplification", "Approximation", "Number Series", "DI", "Arithmetic"],
+        Reasoning: ["Puzzles", "Seating Arrangement", "Syllogism", "Inequality"],
+        English: ["Reading Comprehension", "Cloze Test", "Error Spotting", "Para Jumbles"]
       }
+    };
+
+    let syllabusLang = "hi";
+    const SYLLABUS_LABELS = {
+      hi: {
+        note: "यह अभ्यास सारांश है; अंतिम सिलेबस और वेटेज के लिए ऑफ़िशियल नोटिफिकेशन देखें।",
+        toggle: "English में देखें",
+        subjects: "मुख्य विषय"
+      },
+      en: {
+        note: "Practice summary only; verify final topics and weights in the official notification.",
+        toggle: "हिन्दी में देखें",
+        subjects: "Core Subjects"
+      }
+    };
+    const BILINGUAL_TOPIC_MAP = {
+      "पर्यायवाची": "Synonyms",
+      "विलोम": "Antonyms",
+      "मुहावरे": "Idioms & Phrases",
+      "वर्तनी": "Spelling Correction",
+      "वाक्यांश के लिए एक शब्द": "One-Word Substitution",
+      "संधि": "Sandhi (Joining)",
+      "गद्यांश": "Comprehension Passage",
+      "राष्ट्रीय घटनाएँ": "National Events",
+      "योजनाएँ व पुरस्कार": "Schemes & Awards",
+      "खेल व रिपोर्ट्स": "Sports & Reports",
+      "राष्ट्रीय व अंतरराष्ट्रीय अपडेट": "National & International Updates",
+      "बजट व सूचकांक": "Budget & Indices",
+      "महत्वपूर्ण नियुक्तियाँ": "Key Appointments",
+      "राष्ट्रीय व खेल अपडेट": "National & Sports Updates",
+      "राष्ट्रीय व पुरस्कार": "National & Awards",
+      "योजनाएँ": "Schemes",
+      "राष्ट्रीय व रेलवे अपडेट": "National & Railway Updates",
+      "विज्ञान, तकनीक व राष्ट्रीय अपडेट": "Science, Tech & National Updates",
+      "राष्ट्रीय व बिहार अपडेट": "National & Bihar Updates",
+      "राष्ट्रीय व UP CA": "National & UP CA",
+      "राष्ट्रीय व राज्य सुरक्षा अपडेट": "National & State Security Updates",
+      "राष्ट्रीय व रक्षा अपडेट": "National & Defence Updates"
     };
 
     const SUBJECTS = ["All", "Math", "Reasoning", "GK", "Science", "CA", "Hindi", "English"];
@@ -363,19 +497,32 @@
       { q: "ग्राम पंचायतों का संगठन किस अनुच्छेद में है?", opts: ["36", "40", "44", "51"], ans: 1, exp: "अनुच्छेद 40 ग्राम पंचायतों से संबंधित है।" },
       { q: "UPI भुगतान प्रणाली का संचालन भारत में कौन करता है?", opts: ["SEBI", "NPCI", "IRDAI", "NABARD"], ans: 1, exp: "NPCI UPI का संचालन करता है।" },
       { q: "विद्युत धारा का SI मात्रक क्या है?", opts: ["वोल्ट", "ओम", "एम्पियर", "वाट"], ans: 2, exp: "एम्पियर।" },
-      { q: "झारखंड राज्य का गठन कब हुआ था?", opts: ["1 नवंबर 2000", "9 नवंबर 2000", "15 नवंबर 2000", "26 जनवरी 2001"], ans: 2, exp: "15 नवंबर 2000।" }
+      { q: "झारखंड राज्य का गठन कब हुआ था?", opts: ["1 नवंबर 2000", "9 नवंबर 2000", "15 नवंबर 2000", "26 जनवरी 2001"], ans: 2, exp: "15 नवंबर 2000।" },
+      { q: "मौलिक कर्तव्य संविधान के किस भाग में हैं?", opts: ["भाग III", "भाग IV", "भाग IV-A", "भाग V"], ans: 2, exp: "42वें संशोधन (1976) से भाग IV-A और अनुच्छेद 51A जुड़ा।" },
+      { q: "भारत की सबसे लंबी तटरेखा किस राज्य की है?", opts: ["महाराष्ट्र", "आंध्र प्रदेश", "गुजरात", "तमिलनाडु"], ans: 2, exp: "गुजरात की तटरेखा सबसे लंबी है।" },
+      { q: "रक्त का थक्का जमाने में कौन-सा विटामिन सहायक है?", opts: ["विटामिन A", "विटामिन C", "विटामिन D", "विटामिन K"], ans: 3, exp: "विटामिन K।" },
+      { q: "पानीपत का प्रथम युद्ध किस वर्ष हुआ था?", opts: ["1526", "1556", "1761", "1757"], ans: 0, exp: "1526 में बाबर और इब्राहिम लोदी के बीच।" },
+      { q: "किसी वस्तु का क्रय मूल्य ₹500 और विक्रय मूल्य ₹575 हो तो लाभ % क्या है?", opts: ["10%", "12%", "15%", "20%"], ans: 2, exp: "(75/500) × 100 = 15%।" },
+      { q: "72 km/h की चाल को m/s में बदलने पर क्या होगा?", opts: ["15 m/s", "18 m/s", "20 m/s", "25 m/s"], ans: 2, exp: "72 × (5/18) = 20 m/s।" },
+      { q: "'अमृत' का सही पर्यायवाची शब्द कौन-सा है?", opts: ["विष", "सुधा", "नीर", "अनल"], ans: 1, exp: "सुधा, पीयूष और सोम अमृत के पर्यायवाची हैं।" }
     ];
 
     const CURRENT_AFFAIRS_ITEMS = [
       { tag: "राष्ट्रीय • Polity", title: "संविधान दिवस व नागरिक कर्तव्य", desc: "26 नवंबर को संविधान दिवस मनाया जाता है; मौलिक कर्तव्य अनुच्छेद 51A में हैं।" },
       { tag: "राज्य • Jharkhand/Bihar", title: "PESA व क्षेत्रीय प्रशासन", desc: "PESA अधिनियम 1996 अनुसूचित क्षेत्रों में ग्राम सभा को सशक्त करता है।" },
-      { tag: "अर्थव्यवस्था • Digital", title: "UPI व डिजिटल भुगतान", desc: "NPCI द्वारा संचालित UPI भारत के खुदरा डिजिटल लेनदेन का मुख्य आधार है।" }
+      { tag: "अर्थव्यवस्था • Digital", title: "UPI व डिजिटल भुगतान", desc: "NPCI द्वारा संचालित UPI भारत के खुदरा डिजिटल लेनदेन का मुख्य आधार है।" },
+      { tag: "विज्ञान • Space", title: "ISRO व अंतरिक्ष मिशन", desc: "परीक्षाओं के लिए प्रक्षेपण यान (LVM3, PSLV) और प्रमुख मिशनों की तारीखें याद रखें।" },
+      { tag: "अर्थव्यवस्था • Budget", title: "राजकोषीय नीति व सूचकांक", desc: "CPI, WPI, Repo Rate और प्रमुख वैश्विक सूचकांकों में भारत की स्थिति पर नज़र रखें।" },
+      { tag: "खेल व पुरस्कार", title: "प्रमुख टूर्नामेंट व सम्मान", desc: "भारत रत्न, पद्म सम्मान, ओलंपिक/एशियाई खेल और ग्रैंड स्लैम विजेता अक्सर पूछे जाते हैं।" }
     ];
 
     const QUICK_NOTES_ITEMS = [
       { tag: "Math • Short Note", title: "लाभ-हानि व साधारण ब्याज", desc: "लाभ % = (लाभ/CP)×100; SI = (P×R×T)/100; km/h → m/s के लिए 5/18 से गुणा करें।" },
+      { tag: "Math • Percentage", title: "प्रतिशत व अनुपात ट्रिक", desc: "x% की वृद्धि के बाद y% कमी का असर: (x - y - xy/100)%; औसत = कुल योग / संख्या।" },
       { tag: "Polity • Quick Revision", title: "महत्वपूर्ण अनुच्छेद", desc: "Art 14 (समानता), Art 17 (अस्पृश्यता अंत), Art 32 (संवैधानिक उपचार), Art 40 (पंचायत)।" },
-      { tag: "Reasoning • Trick", title: "कोडिंग-डिकोडिंग व सीरीज़", desc: "अक्षरों की स्थिति (A=1..Z=26) लिखें; पहले अंतर (Difference) और फिर गुणा/वर्ग जांचें।" }
+      { tag: "History • Timeline", title: "आधुनिक भारत की मुख्य तिथियाँ", desc: "1857 विद्रोह, 1885 कांग्रेस, 1905 बंगाल विभाजन, 1920 असहयोग, 1930 सविनय अवज्ञा, 1942 भारत छोड़ो।" },
+      { tag: "Reasoning • Trick", title: "कोडिंग-डिकोडिंग व सीरीज़", desc: "अक्षरों की स्थिति (A=1..Z=26) लिखें; पहले अंतर (Difference) और फिर गुणा/वर्ग जांचें।" },
+      { tag: "Hindi • Grammar", title: "पर्यायवाची, विलोम व मुहावरे", desc: "शुद्ध वर्तनी (उज्ज्वल, कवयित्री) और वाक्यांश के लिए एक शब्द रोज़ 10-10 दोहराएँ।" }
     ];
 
     const EXAM_UNIQUE_BANKS = {
@@ -520,18 +667,35 @@
     let questions = [], filteredIndices = [], currentPos = 0, answers = [], reviewMarks = [];
     let remaining = 60 * 60, submitted = false, timerInterval = null, lastSavedSig = null;
 
-    function openSyllabusModal(examName) {
+    function renderSyllabusContent(examName) {
       const cfg = EXAM_CONFIG.find(e => e.name === examName);
       const map = EXAM_SYLLABUS[examName];
-      document.getElementById("syllabus-title").textContent = `${examName} — Syllabus (${cfg?.qCount || ""}Q • ${cfg?.mins || ""} min)`;
-      let html = "";
+      const lbl = SYLLABUS_LABELS[syllabusLang];
+
+      let bodyHtml = "";
       if (map) {
-        html = Object.entries(map).map(([sub, topics]) => `<div class="hub-card" style="margin-bottom:8px;"><h4>${sub}</h4><p>${topics.join(" • ")}</p></div>`).join("");
+        bodyHtml = Object.entries(map).map(([sub, topics]) => {
+          const formatted = topics.map(t => (syllabusLang === "en" && BILINGUAL_TOPIC_MAP[t]) ? BILINGUAL_TOPIC_MAP[t] : t);
+          return `<div class="hub-card" style="margin-bottom:8px;"><h4>${sub}</h4><p>${formatted.join(" • ")}</p></div>`;
+        }).join("");
       } else {
-        const subs = cfg?.syllabusSubs || SUBJECTS.slice(1);
-        html = `<div class="hub-card"><h4>मुख्य विषय</h4><p>${subs.join(" • ")}</p></div><div class="note">इस एग्जाम के विस्तृत चैप्टर-वाइज़ सिलेबस के लिए ऑफ़िशियल नोटिफिकेशन देखें।</div>`;
+        const subs = (cfg?.syllabusSubs || SUBJECTS.slice(1)).join(" • ");
+        bodyHtml = `<div class="hub-card"><h4>${lbl.subjects}</h4><p>${subs}</p></div>`;
       }
-      document.getElementById("syllabus-body").innerHTML = html;
+
+      document.getElementById("syllabus-body").innerHTML = `
+        <div style="margin-bottom:10px;">
+          <button class="small-btn" onclick="syllabusLang = syllabusLang === 'hi' ? 'en' : 'hi'; renderSyllabusContent('${examName}');">${lbl.toggle}</button>
+        </div>
+        ${bodyHtml}
+        <div class="note">${lbl.note}</div>
+      `;
+    }
+
+    function openSyllabusModal(examName) {
+      const cfg = EXAM_CONFIG.find(e => e.name === examName);
+      document.getElementById("syllabus-title").textContent = `${examName} — Syllabus (${cfg?.qCount || ""}Q • ${cfg?.mins || ""} min)`;
+      renderSyllabusContent(examName);
       document.getElementById("syllabus-modal").style.display = "flex";
     }
     function closeSyllabusModal() { document.getElementById("syllabus-modal").style.display = "none"; }
