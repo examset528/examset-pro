@@ -41,8 +41,9 @@
     .step { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 13px; color: #cbd5e1; }
     .step b { color: var(--accent); display: block; margin-bottom: 3px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .tab-btn { background: var(--card); color: #cbd5e1; border: 1px solid var(--border); padding: 7px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .tabs { display: flex; flex-wrap: nowrap; gap: 6px; margin-bottom: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { flex: 0 0 auto; white-space: nowrap; background: var(--card); color: #cbd5e1; border: 1px solid var(--border); padding: 7px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .tab-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
     .exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
     .exam-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform .16s ease, border-color .16s ease; }
@@ -152,7 +153,10 @@
           <div style="font-size:15px; font-weight:700; color:#f8fafc;">Student Dashboard</div>
           <div id="dash-subtitle" style="font-size:12px; color:#94a3b8;">आपकी हाल की प्रैक्टिस समरी</div>
         </div>
-        <button id="dash-repeat-btn" class="btn btn-pri" style="display:none; padding:6px 12px; font-size:13px;">आखिरी टेस्ट दोहराएं</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="dash-resume-btn" class="btn btn-warn" style="display:none; padding:6px 12px; font-size:13px;" onclick="resumeDraft()">अधूरा टेस्ट जारी रखें</button>
+          <button id="dash-repeat-btn" class="btn btn-pri" style="display:none; padding:6px 12px; font-size:13px;">आखिरी टेस्ट दोहराएं</button>
+        </div>
       </div>
       <div class="stats-grid" style="margin-top:0;">
         <div class="stat-card"><div class="stat-label">Total Tests</div><div id="dash-total" class="stat-val">0</div></div>
@@ -213,7 +217,76 @@
     const MARK_CORRECT = 1;
     const USER_KEY = "examset_pro_user_v2";
     const HISTORY_KEY = "examset_pro_history_v4";
+    const DRAFT_KEY = "examset_pro_draft_v1";
     const GROUPS = ["All", "SSC", "Railway", "State", "Defence & Police", "Bank"];
+
+    function saveDraft() {
+      if (submitted || !questions.length) return;
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({
+          activeExam,
+          activeSub,
+          shuffleEnabled,
+          remaining,
+          currentPos,
+          questions,
+          answers,
+          reviewMarks,
+          neg: document.getElementById("neg-select")?.value || "0.25"
+        }));
+      } catch {}
+    }
+
+    function clearDraft() {
+      localStorage.removeItem(DRAFT_KEY);
+    }
+
+    function loadDraft() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+        if (!raw || !Array.isArray(raw.questions) || !raw.questions.length) return null;
+        return raw;
+      } catch {
+        return null;
+      }
+    }
+
+    function resumeDraft() {
+      const draft = loadDraft();
+      if (!draft) return;
+      activeExam = draft.activeExam || "SSC";
+      activeSub = draft.activeSub || "All";
+      shuffleEnabled = !!draft.shuffleEnabled;
+      remaining = Number(draft.remaining) > 0 ? Number(draft.remaining) : 60 * 60;
+      questions = draft.questions;
+      answers = Array.isArray(draft.answers) ? draft.answers : Array(questions.length).fill(null);
+      reviewMarks = Array.isArray(draft.reviewMarks) ? draft.reviewMarks : Array(questions.length).fill(false);
+      submitted = false;
+      lastSavedSig = null;
+
+      const negSel = document.getElementById("neg-select");
+      if (negSel && draft.neg) negSel.value = draft.neg;
+
+      const sBtn = document.getElementById("shuffle-btn");
+      if (sBtn) {
+        sBtn.textContent = shuffleEnabled ? "🔀 Shuffle: ON" : "🔀 Shuffle: OFF";
+        sBtn.classList.toggle("active", shuffleEnabled);
+      }
+
+      document.getElementById("brand-title").textContent = `ExamSet Pro — ${activeExam}`;
+      document.getElementById("exam-controls").style.display = "flex";
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("result-view").style.display = "none";
+      document.getElementById("exam-view").style.display = "grid";
+
+      startTimer();
+      applyFilters();
+      if (draft.currentPos >= 0 && draft.currentPos < filteredIndices.length) {
+        currentPos = draft.currentPos;
+        renderQuestion();
+        renderPalette();
+      }
+    }
 
     const EXAM_CONFIG = [
       { name: "SSC", group: "SSC", mins: 90, neg: "0.5", focus: "SSC General" },
@@ -548,6 +621,8 @@
       const lastEl = document.getElementById("dash-last");
       const subEl = document.getElementById("dash-subtitle");
       const repeatBtn = document.getElementById("dash-repeat-btn");
+      const resumeBtn = document.getElementById("dash-resume-btn");
+      if (resumeBtn) resumeBtn.style.display = loadDraft() ? "inline-block" : "none";
       if (!totalEl || !accEl || !lastEl) return;
 
       if (!list.length) {
@@ -604,6 +679,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
       startTimer();
       applyFilters();
+      saveDraft();
     }
 
     function goHome() { showHome(); }
@@ -620,6 +696,7 @@
         if (submitted) return;
         remaining--;
         paint();
+        if (remaining % 15 === 0) saveDraft();
         if (remaining <= 0) submitExam(false);
       }, 1000);
     }
@@ -648,6 +725,7 @@
       answers = Array(questions.length).fill(null);
       reviewMarks = Array(questions.length).fill(false);
       applyFilters();
+      saveDraft();
     }
 
     function updateNegLabel() { if (submitted) submitExam(true); }
@@ -678,9 +756,9 @@
       `).join("");
     }
 
-    function selectOpt(i) { answers[filteredIndices[currentPos]] = i; renderQuestion(); renderPalette(); }
-    function clearAns() { answers[filteredIndices[currentPos]] = null; renderQuestion(); renderPalette(); }
-    function toggleReview() { const r = filteredIndices[currentPos]; reviewMarks[r] = !reviewMarks[r]; renderQuestion(); renderPalette(); }
+    function selectOpt(i) { answers[filteredIndices[currentPos]] = i; renderQuestion(); renderPalette(); saveDraft(); }
+    function clearAns() { answers[filteredIndices[currentPos]] = null; renderQuestion(); renderPalette(); saveDraft(); }
+    function toggleReview() { const r = filteredIndices[currentPos]; reviewMarks[r] = !reviewMarks[r]; renderQuestion(); renderPalette(); saveDraft(); }
     function prevQ() { if (currentPos > 0) { currentPos--; renderQuestion(); renderPalette(); } }
     function nextQ() { if (currentPos < filteredIndices.length - 1) { currentPos++; renderQuestion(); renderPalette(); } }
     function jumpTo(pos) { currentPos = pos; renderQuestion(); renderPalette(); }
@@ -698,6 +776,7 @@
 
     function submitExam(isRecalcOnly = false) {
       submitted = true;
+      clearDraft();
       clearInterval(timerInterval);
       const penalty = getNegPenalty();
       const targetIndices = filteredIndices.length ? filteredIndices : questions.map((_, i) => i);
